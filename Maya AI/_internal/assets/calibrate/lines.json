@@ -1,0 +1,38 @@
+{
+ "about": "Auto calibrate's spoken lines (docs/plans/self_calibrate_plan.md). The one source: scripts/make_calibrate_voice.py renders <lang>/<voice>/<key>.wav from it, server/self_calibrate.py shows the same text (tags stripped) as the caption. f = a female persona's voice, m = a male persona's (Hindi verbs agree with the speaker). The wake word is never said aloud: a phone with the same hotword may be listening.",
+ "model": "eleven_v4",
+ "voices": {
+  "f": "dVTC43Yewy5fAIcmsISI",
+  "m": "onwK4e9ZLuTAKqWW03F9"
+ },
+ "lines": {
+  "hi/f/csIntro": "[focused] Theek hai. Main khud ko is PC ke hisaab se set karti hoon. Bas ek minute.",
+  "hi/m/csIntro": "[focused] Theek hai. Main khud ko is PC ke hisaab se set karta hoon. Bas ek minute.",
+  "en/f/csIntro": "[focused] Alright. Let me tune myself to this PC. Just a minute.",
+  "en/m/csIntro": "[focused] Alright. Let me tune myself to this PC. Just a minute.",
+  "hi/f/csEar": "Pehle mere kaan. Main apni hi awaaz sunkar dekhti hoon, wo is kamre mein kaise goonjti hai.",
+  "hi/m/csEar": "Pehle mere kaan. Main apni hi awaaz sunkar dekhta hoon, wo is kamre mein kaise goonjti hai.",
+  "en/f/csEar": "First, my ears. Let me listen to my own voice, and hear how it sounds in this room.",
+  "en/m/csEar": "First, my ears. Let me listen to my own voice, and hear how it sounds in this room.",
+  "hi/f/csSpeak": "Ab mujhse kuch bolo, jaise roz baat karte ho.",
+  "hi/m/csSpeak": "Ab mujhse kuch bolo, jaise roz baat karte ho.",
+  "en/f/csSpeak": "Now say something to me, the way you always talk to me.",
+  "en/m/csSpeak": "Now say something to me, the way you always talk to me.",
+  "hi/f/csHey": "Aur ab, mujhe waise hi bulao, jaise roz jagate ho.",
+  "hi/m/csHey": "Aur ab, mujhe waise hi bulao, jaise roz jagate ho.",
+  "en/f/csHey": "And now, call me the way you always wake me up.",
+  "en/m/csHey": "And now, call me the way you always wake me up.",
+  "hi/f/csNoVoice": "Tumhari awaaz nahi aayi. Koi baat nahi, ye hissa chhod deti hoon.",
+  "hi/m/csNoVoice": "Tumhari awaaz nahi aayi. Koi baat nahi, ye hissa chhod deta hoon.",
+  "en/f/csNoVoice": "I didn't hear you. That's fine, I'll skip this part.",
+  "en/m/csNoVoice": "I didn't hear you. That's fine, I'll skip this part.",
+  "hi/f/csDone": "[warmly] Ho gaya. Jo theek karna tha, maine theek kar diya.",
+  "hi/m/csDone": "[warmly] Ho gaya. Jo theek karna tha, maine theek kar diya.",
+  "en/f/csDone": "[warmly] Done. I've fixed what needed fixing.",
+  "en/m/csDone": "[warmly] Done. I've fixed what needed fixing.",
+  "hi/f/csNothing": "[warmly] Sab pehle se badhiya tha. Kuch badalne ki zaroorat nahi padi.",
+  "hi/m/csNothing": "[warmly] Sab pehle se badhiya tha. Kuch badalne ki zaroorat nahi padi.",
+  "en/f/csNothing": "[warmly] Everything was already fine. Nothing needed changing.",
+  "en/m/csNothing": "[warmly] Everything was already fine. Nothing needed changing."
+ }
+}

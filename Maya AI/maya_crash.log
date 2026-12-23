@@ -1,0 +1,752 @@
+
+===== maya start pid=7984 =====
+Windows fatal exception: code 0x8001010e
+
+Thread 0x00002228 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\live_words.py", line 303 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004670 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003e3c (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003a10 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_devices.py", line 509 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004aec (most recent call first):
+  File "pyaudio\__init__.py", line 570 in read
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 539 in _read_loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 527 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000010ec (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1041 in _loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1022 in _writer
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00002184 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001730 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Current thread 0x00005f8c (most recent call first):
+  File "asyncio\base_events.py", line 1988 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\assistant_worker.py", line 53 in run
+
+Thread 0x00000d60 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "concurrent\futures\thread.py", line 58 in run
+  File "concurrent\futures\thread.py", line 92 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x0000193c (most recent call first):
+  File "asyncio\windows_events.py", line 774 in _poll
+  File "asyncio\windows_events.py", line 445 in select
+  File "asyncio\base_events.py", line 1949 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 5354 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000013a0 (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 661 in _update_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000027dc (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 574 in _system_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00005c3c (most recent call first):
+  File "main.py", line 863 in main
+  File "main.py", line 1288 in <module>
+Windows fatal exception: code 0x8001010e
+
+Thread 0x00002228 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\live_words.py", line 303 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004670 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003e3c (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003a10 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_devices.py", line 509 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004aec (most recent call first):
+  File "pyaudio\__init__.py", line 570 in read
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 539 in _read_loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 527 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000010ec (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1041 in _loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1022 in _writer
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00002184 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001730 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Current thread 0x00005f8c (most recent call first):
+  File "asyncio\base_events.py", line 1988 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\assistant_worker.py", line 53 in run
+
+Thread 0x00000d60 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "concurrent\futures\thread.py", line 58 in run
+  File "concurrent\futures\thread.py", line 92 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x0000193c (most recent call first):
+  File "asyncio\windows_events.py", line 774 in _poll
+  File "asyncio\windows_events.py", line 445 in select
+  File "asyncio\base_events.py", line 1949 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 5354 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000013a0 (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 661 in _update_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000027dc (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 574 in _system_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00005c3c (most recent call first):
+  File "main.py", line 863 in main
+  File "main.py", line 1288 in <module>
+Windows fatal exception: code 0x8001010e
+
+Thread 0x000018c8 (most recent call first):
+  <no Python frame>
+
+Thread 0x00002228 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\live_words.py", line 303 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004670 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003e3c (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003a10 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_devices.py", line 509 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004aec (most recent call first):
+  File "pyaudio\__init__.py", line 570 in read
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 539 in _read_loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 527 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000010ec (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1041 in _loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1022 in _writer
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00002184 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001730 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Current thread 0x00005f8c (most recent call first):
+  File "asyncio\base_events.py", line 1988 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\assistant_worker.py", line 53 in run
+
+Thread 0x00000d60 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "concurrent\futures\thread.py", line 58 in run
+  File "concurrent\futures\thread.py", line 92 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x0000193c (most recent call first):
+  File "asyncio\windows_events.py", line 774 in _poll
+  File "asyncio\windows_events.py", line 445 in select
+  File "asyncio\base_events.py", line 1949 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 5354 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000013a0 (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 661 in _update_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000027dc (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 574 in _system_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00005c3c (most recent call first):
+  File "main.py", line 863 in main
+  File "main.py", line 1288 in <module>
+Windows fatal exception: code 0x8001010e
+
+Thread 0x00001780 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\spoken_words.py", line 670 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001db4 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\live_words.py", line 303 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004670 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003e3c (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003a10 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_devices.py", line 509 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004aec (most recent call first):
+  File "pyaudio\__init__.py", line 570 in read
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 539 in _read_loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 527 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000010ec (most recent call first):
+  File "pyaudio\__init__.py", line 550 in write
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1041 in _loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1022 in _writer
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00002184 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001730 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Current thread 0x00005f8c (most recent call first):
+  File "asyncio\base_events.py", line 1988 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\assistant_worker.py", line 53 in run
+
+Thread 0x00000d60 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "concurrent\futures\thread.py", line 58 in run
+  File "concurrent\futures\thread.py", line 92 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x0000193c (most recent call first):
+  File "asyncio\windows_events.py", line 774 in _poll
+  File "asyncio\windows_events.py", line 445 in select
+  File "asyncio\base_events.py", line 1949 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 5354 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000013a0 (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 661 in _update_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000027dc (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 574 in _system_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00005c3c (most recent call first):
+  File "main.py", line 863 in main
+  File "main.py", line 1288 in <module>
+Windows fatal exception: code 0x8001010e
+
+Thread 0x00001780 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\spoken_words.py", line 670 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001db4 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\live_words.py", line 303 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004670 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003e3c (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003a10 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_devices.py", line 509 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004aec (most recent call first):
+  File "pyaudio\__init__.py", line 570 in read
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 539 in _read_loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 527 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000010ec (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1041 in _loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1022 in _writer
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00002184 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001730 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Current thread 0x00005f8c (most recent call first):
+  File "asyncio\base_events.py", line 1972 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\assistant_worker.py", line 53 in run
+
+Thread 0x00000d60 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "concurrent\futures\thread.py", line 58 in run
+  File "concurrent\futures\thread.py", line 92 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x0000193c (most recent call first):
+  File "asyncio\windows_events.py", line 774 in _poll
+  File "asyncio\windows_events.py", line 445 in select
+  File "asyncio\base_events.py", line 1949 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 5354 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000013a0 (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 661 in _update_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000027dc (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 574 in _system_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00005c3c (most recent call first):
+  File "main.py", line 863 in main
+  File "main.py", line 1288 in <module>
+Windows fatal exception: code 0x8001010e
+
+Thread 0x00001780 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\spoken_words.py", line 670 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001db4 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\live_words.py", line 303 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004670 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003e3c (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003a10 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_devices.py", line 509 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004aec (most recent call first):
+  File "pyaudio\__init__.py", line 570 in read
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 539 in _read_loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 527 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000010ec (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1041 in _loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1022 in _writer
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00002184 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001730 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Current thread 0x00005f8c (most recent call first):
+  File "asyncio\base_events.py", line 1988 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\assistant_worker.py", line 53 in run
+
+Thread 0x00000d60 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "concurrent\futures\thread.py", line 58 in run
+  File "concurrent\futures\thread.py", line 92 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x0000193c (most recent call first):
+  File "asyncio\windows_events.py", line 774 in _poll
+  File "asyncio\windows_events.py", line 445 in select
+  File "asyncio\base_events.py", line 1949 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 5354 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000013a0 (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 661 in _update_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000027dc (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 574 in _system_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00005c3c (most recent call first):
+  File "main.py", line 863 in main
+  File "main.py", line 1288 in <module>
+Windows fatal exception: code 0x8001010e
+
+Thread 0x00001780 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\spoken_words.py", line 670 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001db4 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\live_words.py", line 303 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004670 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003e3c (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00003a10 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "threading.py", line 655 in wait
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_devices.py", line 509 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00004aec (most recent call first):
+  File "pyaudio\__init__.py", line 570 in read
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 539 in _read_loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 527 in _loop
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000010ec (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1041 in _loop
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\server\audio_io.py", line 1022 in _writer
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00002184 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00001730 (most recent call first):
+  File "concurrent\futures\thread.py", line 89 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Current thread 0x00005f8c (most recent call first):
+  File "asyncio\base_events.py", line 1988 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\assistant_worker.py", line 53 in run
+
+Thread 0x00000d60 (most recent call first):
+  File "threading.py", line 359 in wait
+  File "queue.py", line 180 in get
+  File "concurrent\futures\thread.py", line 58 in run
+  File "concurrent\futures\thread.py", line 92 in _worker
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x0000193c (most recent call first):
+  File "asyncio\windows_events.py", line 774 in _poll
+  File "asyncio\windows_events.py", line 445 in select
+  File "asyncio\base_events.py", line 1949 in _run_once
+  File "asyncio\base_events.py", line 641 in run_forever
+  File "asyncio\windows_events.py", line 322 in run_forever
+  File "asyncio\base_events.py", line 674 in run_until_complete
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 5354 in _run
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000013a0 (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 661 in _update_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x000027dc (most recent call first):
+  File "C:\Users\Acer\AppData\Local\Programs\MAYAAI~1\_INTER~1\hud_ws_bridge.py", line 574 in _system_poller_thread
+  File "threading.py", line 1010 in run
+  File "threading.py", line 1073 in _bootstrap_inner
+  File "threading.py", line 1030 in _bootstrap
+
+Thread 0x00005c3c (most recent call first):
+  File "main.py", line 863 in main
+  File "main.py", line 1288 in <module>
+
+===== maya start pid=22992 =====
