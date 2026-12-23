@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maya 8.1 — Capability Brochure</title>
+<style>
+/* ============ PRINT SETUP ============ */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --ink:        #0F1114;
+  --ink-2:      #3E4145;
+  --ink-3:      #6C7178;
+  --rule:       #DCE0E4;
+  --surface:    #FBFCFC;
+  --surface-2:  #F1F3F5;
+  --brand:      #0A5FBE;
+  --brand-lite: #1795FD;
+  --black:      #04060C;
+  --black-2:    #0A0F18;
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body{
+  font-family: "Segoe UI", Inter, -apple-system, "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background: #8a8a8a;
+  font-size: 10.2pt;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.page{
+  position: relative;
+  width: 210mm; height: 297mm;
+  padding: 18mm 16mm 15mm;
+  background: var(--surface);
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  margin: 0 auto 8mm;
+  box-shadow: 0 4px 24px rgba(0,0,0,.35);
+  display: flex; flex-direction: column;
+}
+.page:last-child{ page-break-after: auto; break-after: auto; margin-bottom: 0; }
+@media print{ body{background:#fff} .page{ margin:0; box-shadow:none; } }
+
+.dark{ background: var(--black); color: #EFF2F5; }
+.dark h1,.dark h2,.dark h3{ color:#fff; }
+
+/* ============ TYPE ============ */
+h1{ font-size: 30pt; line-height:1.05; letter-spacing:-.02em; font-weight:700; }
+h2{ font-size: 19pt; line-height:1.15; letter-spacing:-.015em; font-weight:700; margin-bottom:3mm;}
+h3{ font-size: 11.5pt; font-weight:700; letter-spacing:-.005em; }
+p{ color: var(--ink-2); }
+.lead{ font-size: 11.2pt; line-height:1.58; color: var(--ink-2); max-width: 160mm; }
+.eyebrow{
+  font-size:7.6pt; font-weight:700; letter-spacing:.19em; text-transform:uppercase;
+  color: var(--brand);
+}
+.dark .eyebrow{ color: var(--brand-lite); }
+.muted{ color: var(--ink-3); }
+strong.hl{ color: var(--ink); font-weight:650; }
+.new{ display:inline-block; font-size:6.6pt; font-weight:800; letter-spacing:.12em; color:#fff;
+      background:var(--brand-lite); border-radius:1mm; padding:.3mm 1.4mm; vertical-align:2px; margin-left:1.5mm; }
+
+/* ============ CHROME ============ */
+.hdr{ display:flex; justify-content:space-between; align-items:baseline;
+      border-bottom:1px solid var(--rule); padding-bottom:3mm; margin-bottom:6mm; }
+.hdr .who{ font-weight:700; font-size:8.4pt; letter-spacing:.13em; text-transform:uppercase; }
+.hdr .who span{ color: var(--brand); }
+.hdr .sec{ font-size:8.4pt; color: var(--ink-3); letter-spacing:.05em; }
+.foot{ margin-top:auto; padding-top:4mm; border-top:1px solid var(--rule);
+       display:flex; justify-content:space-between; font-size:7.8pt; color:var(--ink-3);
+       letter-spacing:.04em; flex:none; }
+.foot .pg{ font-weight:700; color:var(--ink-2); }
+
+/* ============ COVER ============ */
+.cover{ padding:0; justify-content:flex-end; }
+.glow{
+  position:absolute; top:-30mm; right:-40mm; width:170mm; height:170mm; border-radius:50%;
+  background: radial-gradient(circle, rgba(23,149,253,.30) 0%, rgba(23,149,253,.07) 45%, transparent 70%);
+}
+.cover .grid{
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 14mm 14mm;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 25%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(ellipse at 70% 25%, #000 0%, transparent 72%);
+}
+.cover-in{ position:relative; padding: 0 16mm 16mm; }
+.wordmark{ font-size:74pt; font-weight:800; letter-spacing:-.045em; line-height:.9; color:#fff; }
+.wordmark em{ font-style:normal; color:var(--brand-lite); }
+.cover .tag{ font-size:14.5pt; font-weight:300; color:#CFD4D9; margin-top:6mm; max-width:135mm; line-height:1.4;}
+.chips{ display:flex; gap:2.5mm; margin-top:9mm; flex-wrap:wrap;}
+.chip{ border:1px solid rgba(255,255,255,.22); border-radius:99px; padding:1.6mm 4mm;
+       font-size:8.2pt; letter-spacing:.06em; color:#DCE3EA; }
+.chip.solid{ background:var(--brand); border-color:var(--brand); color:#fff; font-weight:650;}
+.cover-top{ position:relative; padding:16mm 16mm 0; display:flex; justify-content:space-between; align-items:center;}
+.cover-top .v{ font-size:8.4pt; letter-spacing:.18em; text-transform:uppercase; color:#8F959C;}
+.wave{ position:relative; margin: 12mm 0 0; }
+.cover-shot{ position:absolute; top:34mm; left:16mm; right:-34mm; border-radius:3mm; overflow:hidden;
+             border:1px solid rgba(255,255,255,.14); box-shadow:0 8mm 22mm rgba(0,0,0,.6);
+             transform: perspective(900px) rotateY(-9deg) rotateX(3deg); transform-origin:left center; opacity:.92; }
+.cover-shot img{ display:block; width:100%; }
+.cover-fade{ position:absolute; left:0; right:0; top:80mm; bottom:0;
+             background:linear-gradient(180deg, rgba(4,6,12,0) 0%, rgba(4,6,12,.88) 42%, #04060C 62%); }
+
+/* ============ STAT ============ */
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--rule);
+        border-radius:3mm; overflow:hidden; flex:none; background:#fff; }
+.stat{ padding:4.8mm 5mm; border-right:1px solid var(--rule); }
+.stat:last-child{ border-right:0; }
+.stat .n{ font-size:26pt; font-weight:750; letter-spacing:-.03em; color:var(--brand); line-height:1; }
+.stat .l{ font-size:7.8pt; color:var(--ink-3); margin-top:2.5mm; letter-spacing:.05em; text-transform:uppercase; font-weight:600;}
+.stat.hero{ background:linear-gradient(180deg,#0A5FBE,#0B4E9C); }
+.stat.hero .n{ color:#fff; }
+.stat.hero .l{ color:#CFE3FB; }
+
+/* ============ CARDS ============ */
+.cards{ display:grid; gap:4.5mm; flex:none; }
+.c2{ grid-template-columns:1fr 1fr; }
+.c3{ grid-template-columns:repeat(3,1fr); }
+.c4{ grid-template-columns:repeat(4,1fr); }
+.card{
+  border:1px solid var(--rule); border-radius:3mm; padding:5mm 5mm;
+  background:#fff; display:flex; flex-direction:column; gap:2.2mm;
+}
+.card .top{ display:flex; align-items:center; gap:3mm; }
+.card .ttl{ font-size:10.8pt; font-weight:700; letter-spacing:-.01em; flex:1; line-height:1.25; }
+.card .cnt{ font-size:7.4pt; font-weight:700; color:var(--brand); background:#ECF3FD;
+            border-radius:99px; padding:.9mm 2.6mm; letter-spacing:.04em; white-space:nowrap;}
+.card p{ font-size:9pt; line-height:1.48; }
+.card.tight{ padding:4mm 4.2mm; gap:1.6mm; }
+.card.tight .ttl{ font-size:9.8pt; }
+.card.tight p{ font-size:8.5pt; line-height:1.45; }
+.card.blue{ border-color:#C9DCF0; background:linear-gradient(180deg,#FAFCFF,#fff); }
+.ico{ width:8.5mm; height:8.5mm; flex:none; }
+.ico svg{ width:100%; height:100%; display:block; }
+
+/* voice command examples */
+.says{ margin-top:auto; padding-top:2.2mm; border-top:1px dashed var(--rule); display:flex; flex-direction:column; gap:1.2mm;}
+.say{ font-size:8.3pt; color:var(--ink-2); padding-left:5.5mm; position:relative; font-style:italic; }
+.say::before{
+  content:""; position:absolute; left:0; top:1.35mm; width:2.6mm; height:2.6mm; border-radius:50%;
+  background:var(--brand); opacity:.85;
+}
+
+/* ============ CHART ============ */
+.chart{ width:100%; flex:none; }
+.chart .bar-row{ display:grid; grid-template-columns: 36mm 1fr 11mm; align-items:center; gap:3mm; height:3.9mm; }
+.chart .cat{ font-size:8.2pt; color:var(--ink-2); text-align:right; letter-spacing:.02em;}
+.chart .track{ height:2.9mm; position:relative; }
+.chart .fill{ height:100%; background:var(--brand); border-radius:0 1.2mm 1.2mm 0; }
+.chart .val{ font-size:8.2pt; font-weight:700; color:var(--ink); }
+.chart .axis{ display:grid; grid-template-columns:36mm 1fr 11mm; gap:3mm; margin-top:1mm;}
+.chart .axis .sc{ display:flex; justify-content:space-between; font-size:7.4pt; color:var(--ink-3); border-top:1px solid var(--rule); padding-top:1.2mm;}
+
+/* ============ MISC ============ */
+.split{ display:grid; grid-template-columns: 1fr 1fr; gap:9mm; align-items:start; flex:none; }
+.rows{ display:flex; flex-direction:column; gap:3.6mm; flex:none; }
+.row{ display:flex; gap:4mm; align-items:flex-start; }
+.row .num{ font-size:9pt; font-weight:750; color:var(--brand); width:7mm; flex:none; padding-top:.4mm; letter-spacing:.02em;}
+.row h3{ margin-bottom:.8mm; }
+.row p{ font-size:9.1pt; }
+.callout{ background:var(--surface-2); border-left:3px solid var(--brand); border-radius:0 2mm 2mm 0;
+          padding:4.2mm 5mm; flex:none; }
+.callout p{ font-size:9.3pt; }
+.dark .callout{ background:rgba(255,255,255,.05); border-left-color:var(--brand-lite); }
+.dark .callout p{ color:#CBD0D6; }
+.kv{ width:100%; border-collapse:collapse; }
+.kv td{ padding:2.3mm 0; border-bottom:1px solid var(--rule); font-size:9pt; vertical-align:top;}
+.kv td:first-child{ color:var(--ink-3); width:38%; }
+.kv td:last-child{ font-weight:600; color:var(--ink); }
+.dark .kv td{ border-bottom-color:rgba(255,255,255,.1); }
+.dark .kv td:first-child{ color:#81888E; }
+.dark .kv td:last-child{ color:#fff; }
+.kv.reqs td{ padding:1.7mm 0; font-size:8.6pt; }
+.kv.reqs tr:last-child td{ border-bottom:0; }
+.tl{ position:relative; padding-left:9mm; }
+.tl::before{ content:""; position:absolute; left:2.4mm; top:2mm; bottom:2mm; width:1px; background:var(--rule); }
+.tl-i{ position:relative; padding-bottom:9.6mm; }
+.tl-i::before{ content:""; position:absolute; left:-7.6mm; top:1.6mm; width:2.8mm; height:2.8mm; border-radius:50%;
+               background:var(--surface); border:1.6px solid var(--brand); }
+.tl-i .t{ font-size:8pt; font-weight:700; color:var(--brand); letter-spacing:.09em; }
+.tl-i p{ font-size:9pt; }
+.tl-i .q{ font-style:italic; color:var(--ink); font-weight:600; font-size:9.2pt;}
+.shot{ border-radius:3mm; overflow:hidden; border:1px solid #1B2533; box-shadow:0 2mm 7mm rgba(4,6,12,.22); flex:none; background:#04060C; }
+.shot img{ display:block; width:100%; }
+.cap{ font-size:7.8pt; color:var(--ink-3); margin-top:1.8mm; letter-spacing:.02em; flex:none; }
+.lchips{ display:flex; gap:1.6mm; flex-wrap:wrap; }
+.lchip{ border:1px solid var(--rule); border-radius:99px; padding:.8mm 2.6mm; font-size:7.6pt; color:var(--ink-2); background:#fff; letter-spacing:.02em; }
+.lchip.b{ border-color:#BCD5F0; color:var(--brand); background:#F2F7FD; font-weight:600; }
+code.k{ background:var(--surface-2); padding:.3mm 1.2mm; border-radius:1mm; font-size:8.2pt; font-family:Consolas, monospace; color:var(--ink); }
+.stack{ display:grid; grid-template-columns:1fr 7mm 1fr 7mm 1fr; align-items:stretch; flex:none; }
+.stack .arrow{ display:flex; align-items:center; justify-content:center; color:var(--brand); font-size:15pt; font-weight:300; }
+.stack .col{ border:1px solid var(--rule); border-radius:3mm; background:#fff; padding:4.5mm 4.5mm; }
+.stack .col h3{ font-size:10pt; letter-spacing:.12em; text-transform:uppercase; color:var(--brand); margin-bottom:2mm; }
+.stack .col li{ list-style:none; font-size:8.8pt; color:var(--ink-2); padding:1.3mm 0; border-bottom:1px solid var(--surface-2); }
+.stack .col li:last-child{ border-bottom:0; }
+.stack .col li b{ color:var(--ink); font-weight:650; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ 1. COVER ══════════════════════════ -->
+<section class="page dark cover">
+  <div class="glow"></div><div class="grid"></div>
+
+  <div class="cover-shot"><img src="img/maya_os.jpg" alt="MAYA OS — the office view"></div>
+  <div class="cover-fade"></div>
+
+  <div class="cover-top" style="position:absolute; top:0; left:0; right:0;">
+    <div style="font-size:15pt;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#fff;line-height:1;">
+      THE HUNTER <span style="color:var(--brand-lite);">AI</span>
+    </div>
+    <div class="v">Version 8.1 &nbsp;·&nbsp; Windows</div>
+  </div>
+
+  <div style="flex:1"></div>
+
+  <div class="cover-in">
+    <div class="eyebrow" style="margin-bottom:5mm;">Voice-first desktop AI</div>
+    <div class="wordmark">MAY<em>A</em></div>
+    <div class="tag">You talk. Your computer listens, thinks, and&nbsp;does&nbsp;the&nbsp;work.</div>
+
+    <div class="wave">
+      <svg viewBox="0 0 620 60" width="100%" height="14mm" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="620" y2="0">
+            <stop offset="0"    stop-color="#1795FD" stop-opacity="0"/>
+            <stop offset=".25"  stop-color="#1795FD" stop-opacity="1"/>
+            <stop offset=".75"  stop-color="#1795FD" stop-opacity="1"/>
+            <stop offset="1"    stop-color="#1795FD" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#wg)" stroke-width="2.4" stroke-linecap="round">
+          <line x1="6"   y1="30" x2="6"   y2="30"/><line x1="24"  y1="22" x2="24"  y2="38"/>
+          <line x1="42"  y1="15" x2="42"  y2="45"/><line x1="60"  y1="26" x2="60"  y2="34"/>
+          <line x1="78"  y1="8"  x2="78"  y2="52"/><line x1="96"  y1="20" x2="96"  y2="40"/>
+          <line x1="114" y1="28" x2="114" y2="32"/><line x1="132" y1="12" x2="132" y2="48"/>
+          <line x1="150" y1="3"  x2="150" y2="57"/><line x1="168" y1="18" x2="168" y2="42"/>
+          <line x1="186" y1="25" x2="186" y2="35"/><line x1="204" y1="10" x2="204" y2="50"/>
+          <line x1="222" y1="20" x2="222" y2="40"/><line x1="240" y1="6"  x2="240" y2="54"/>
+          <line x1="258" y1="27" x2="258" y2="33"/><line x1="276" y1="16" x2="276" y2="44"/>
+          <line x1="294" y1="2"  x2="294" y2="58"/><line x1="312" y1="22" x2="312" y2="38"/>
+          <line x1="330" y1="11" x2="330" y2="49"/><line x1="348" y1="28" x2="348" y2="32"/>
+          <line x1="366" y1="7"  x2="366" y2="53"/><line x1="384" y1="19" x2="384" y2="41"/>
+          <line x1="402" y1="24" x2="402" y2="36"/><line x1="420" y1="4"  x2="420" y2="56"/>
+          <line x1="438" y1="17" x2="438" y2="43"/><line x1="456" y1="29" x2="456" y2="31"/>
+          <line x1="474" y1="13" x2="474" y2="47"/><line x1="492" y1="21" x2="492" y2="39"/>
+          <line x1="510" y1="9"  x2="510" y2="51"/><line x1="528" y1="26" x2="528" y2="34"/>
+          <line x1="546" y1="18" x2="546" y2="42"/><line x1="564" y1="14" x2="564" y2="46"/>
+          <line x1="582" y1="27" x2="582" y2="33"/><line x1="600" y1="23" x2="600" y2="37"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="chips">
+      <span class="chip solid">1000+ MCP servers plug in</span>
+      <span class="chip solid" style="background:transparent; border-color:var(--brand-lite); color:#fff;">314 built-in tools</span>
+      <span class="chip">Agents in parallel</span>
+      <span class="chip">Any AI model</span>
+      <span class="chip">Hinglish + 8 languages</span>
+      <span class="chip">Runs on your PC</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════ 2. WHAT IS MAYA ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">01 — The idea</div></div>
+
+  <div class="eyebrow">What Maya is</div>
+  <h1 style="font-size:26pt; margin:3mm 0 5mm; max-width:160mm;">
+    An assistant that doesn't just answer.<br>It <span style="color:var(--brand)">operates the machine.</span>
+  </h1>
+  <p class="lead">
+    Most AI assistants stop at conversation — they tell you which button to press. Maya presses it.
+    She lives on your Windows desktop, listens continuously, and reaches into real applications: your
+    browser (Chrome, Edge or Firefox), WhatsApp, Excel, VS Code, YouTube Studio, the file system, the
+    volume mixer, even your Android phone. When a job is too big for one command she hands it to an
+    agent — or several at once — and you can watch them work at their desks in MAYA OS while you
+    carry on talking. <strong class="hl">Speech goes in, work comes out.</strong>
+  </p>
+
+  <div style="margin:9mm 0 8mm; flex:none;">
+    <svg viewBox="0 0 620 210" width="100%" height="63mm" aria-label="Maya voice pipeline diagram">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 z" fill="#0A5FBE"/>
+        </marker>
+        <marker id="arg" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 z" fill="#ADB2B8"/>
+        </marker>
+      </defs>
+
+      <rect x="4" y="52" width="150" height="70" rx="9" fill="#fff" stroke="#DCE0E4"/>
+      <g transform="translate(18,73)" stroke="#0F1114" stroke-width="1.9" fill="none" stroke-linecap="round">
+        <rect x="6" y="0" width="10" height="17" rx="5"/>
+        <path d="M1 12 a10 10 0 0 0 20 0"/><line x1="11" y1="22" x2="11" y2="29"/>
+      </g>
+      <text x="50" y="82" font-family="Segoe UI" font-size="12" font-weight="700" fill="#0F1114">Your voice</text>
+      <text x="50" y="97" font-family="Segoe UI" font-size="8.8" fill="#6C7178">or typed, or Telegram</text>
+      <text x="50" y="110" font-family="Segoe UI" font-size="8.8" fill="#6C7178">wake word · barge-in</text>
+
+      <line x1="158" y1="87" x2="182" y2="87" stroke="#0A5FBE" stroke-width="1.9" marker-end="url(#ar)"/>
+
+      <rect x="188" y="30" width="178" height="114" rx="10" fill="#0A0F18" stroke="#0A0F18"/>
+      <circle cx="277" cy="64" r="17" fill="none" stroke="#1795FD" stroke-width="1.9"/>
+      <circle cx="277" cy="64" r="6.5" fill="#1795FD"/>
+      <g stroke="#1795FD" stroke-width="1.5" opacity=".55">
+        <line x1="277" y1="40" x2="277" y2="47"/><line x1="277" y1="81" x2="277" y2="88"/>
+        <line x1="253" y1="64" x2="260" y2="64"/><line x1="294" y1="64" x2="301" y2="64"/>
+        <line x1="260" y1="47" x2="265" y2="52"/><line x1="289" y1="76" x2="294" y2="81"/>
+        <line x1="294" y1="47" x2="289" y2="52"/><line x1="265" y1="76" x2="260" y2="81"/>
+      </g>
+      <text x="277" y="112" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="#fff">Maya's live engine</text>
+      <text x="277" y="128" text-anchor="middle" font-family="Segoe UI" font-size="8.6" fill="#9CA2A9">hears · thinks · speaks — your model</text>
+
+      <line x1="372" y1="87" x2="396" y2="87" stroke="#0A5FBE" stroke-width="1.9" marker-end="url(#ar)"/>
+
+      <rect x="402" y="52" width="150" height="70" rx="9" fill="#fff" stroke="#DCE0E4"/>
+      <g transform="translate(416,75)" stroke="#0F1114" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 6 h5 l7-6 v22 l-7-6 H0 z"/>
+        <path d="M16 6 a7 7 0 0 1 0 10"/><path d="M20 2 a12 12 0 0 1 0 18"/>
+      </g>
+      <text x="448" y="82" font-family="Segoe UI" font-size="12" font-weight="700" fill="#0F1114">Maya replies</text>
+      <text x="448" y="97" font-family="Segoe UI" font-size="8.8" fill="#6C7178">natural speech, 30 voices</text>
+      <text x="448" y="110" font-family="Segoe UI" font-size="8.8" fill="#6C7178">interrupt her anytime</text>
+
+      <path d="M277 148 v20" stroke="#ADB2B8" stroke-width="1.6" marker-end="url(#arg)" fill="none"/>
+      <rect x="92" y="176" width="370" height="30" rx="7" fill="#F1F3F5" stroke="#DCE0E4"/>
+      <text x="277" y="196" text-anchor="middle" font-family="Segoe UI" font-size="10.2" fill="#3E4145">
+        <tspan font-weight="700" fill="#0A5FBE">314 tools + any MCP server</tspan> — apps, files, phone, code, web, agents
+      </text>
+      <path d="M462 191 h12 a8 8 0 0 0 8 -8 v-53" stroke="#ADB2B8" stroke-width="1.6" fill="none" marker-end="url(#arg)"/>
+      <text x="566" y="182" text-anchor="middle" font-family="Segoe UI" font-size="9" fill="#6C7178">results spoken</text>
+      <text x="566" y="195" text-anchor="middle" font-family="Segoe UI" font-size="9" fill="#6C7178">back to you</text>
+    </svg>
+  </div>
+
+  <div class="cards c3">
+    <div class="card">
+      <div class="top"><div class="ttl">She never freezes</div></div>
+      <p>Tools and agents run in the background while the conversation carries on. Ask a second
+         thing while the first is still working — Maya keeps listening and answers both.</p>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">Interrupt her</div></div>
+      <p>Talk over Maya mid-sentence and she stops. She listens for your <em>words</em>, not just
+         noise — a quick "ruko" works — and her own voice coming back from the speakers never fools her.</p>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">She remembers</div></div>
+      <p>Facts about you, every conversation word for word, and everything she has done for you —
+         kept in plain files on your disk and recalled when it matters.</p>
+    </div>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">02</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 3. BY THE NUMBERS ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">02 — By the numbers</div></div>
+
+  <div class="eyebrow">Scale</div>
+  <h2 style="margin-top:2mm;">Everything a voice can reach</h2>
+  <p class="lead" style="margin-bottom:4mm;">
+    Maya ships with <strong class="hl">314 voice-callable tools</strong> in 25 categories you can switch on
+    or off — every one wired to a real Windows action, none of them a demo stub. Then she opens the
+    door to the whole MCP ecosystem.
+  </p>
+
+  <div class="stats" style="margin-bottom:4mm;">
+    <div class="stat hero"><div class="n">1000+</div><div class="l">MCP servers she can host</div></div>
+    <div class="stat"><div class="n">314</div><div class="l">Built-in tools</div></div>
+    <div class="stat"><div class="n">16</div><div class="l">One-click servers</div></div>
+    <div class="stat"><div class="n">∞</div><div class="l">Skills &amp; agents she builds</div></div>
+  </div>
+
+  <div class="callout" style="margin-bottom:4.5mm; padding:4.2mm 5.5mm; border-left-width:5px;
+       background:linear-gradient(180deg,#F0F6FD,#F2F4F7);">
+    <p style="font-size:9.8pt; line-height:1.45; color:var(--ink); font-weight:600;">
+      <strong style="color:var(--brand); font-weight:800;">Where 1000+ comes from.</strong>
+      MCP — the Model Context Protocol — is the open standard that GitHub, Notion, Slack, databases,
+      browsers and trading terminals now publish their tools on, and public directories list thousands
+      of servers. Paste a server's config and its tools become Maya's voice commands.
+      Add a tool that runs <em>any</em> Windows command, one that presses <em>any</em> shortcut in
+      <em>any</em> app, agents that take open-ended missions and skills she writes herself — the
+      real ceiling isn't a number we can print.
+    </p>
+  </div>
+
+  <h3 style="margin-bottom:1mm;">Built-in tools per category</h3>
+  <p class="muted" style="font-size:8.4pt; margin-bottom:2.5mm;">
+    Core is always on. Every other category is a toggle — enable only what you use.
+  </p>
+
+  <div class="chart">
+    <div class="bar-row"><div class="cat">Core essentials</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="val">94</div></div>
+    <div class="bar-row"><div class="cat">Accessibility</div><div class="track"><div class="fill" style="width:37.2%"></div></div><div class="val">35</div></div>
+    <div class="bar-row"><div class="cat">PC control &amp; files</div><div class="track"><div class="fill" style="width:33.0%"></div></div><div class="val">31</div></div>
+    <div class="bar-row"><div class="cat">Market Studio &amp; shows</div><div class="track"><div class="fill" style="width:19.1%"></div></div><div class="val">18</div></div>
+    <div class="bar-row"><div class="cat">Photo studio</div><div class="track"><div class="fill" style="width:13.8%"></div></div><div class="val">13</div></div>
+    <div class="bar-row"><div class="cat">Macros</div><div class="track"><div class="fill" style="width:13.8%"></div></div><div class="val">13</div></div>
+    <div class="bar-row"><div class="cat">Skills engine</div><div class="track"><div class="fill" style="width:12.8%"></div></div><div class="val">12</div></div>
+    <div class="bar-row"><div class="cat">Documents</div><div class="track"><div class="fill" style="width:12.8%"></div></div><div class="val">12</div></div>
+    <div class="bar-row"><div class="cat">YouTube</div><div class="track"><div class="fill" style="width:10.6%"></div></div><div class="val">10</div></div>
+    <div class="bar-row"><div class="cat">Voice security</div><div class="track"><div class="fill" style="width:9.6%"></div></div><div class="val">9</div></div>
+    <div class="bar-row"><div class="cat">WhatsApp</div><div class="track"><div class="fill" style="width:8.5%"></div></div><div class="val">8</div></div>
+    <div class="bar-row"><div class="cat">Analytics</div><div class="track"><div class="fill" style="width:8.5%"></div></div><div class="val">8</div></div>
+    <div class="bar-row"><div class="cat">Music</div><div class="track"><div class="fill" style="width:8.5%"></div></div><div class="val">8</div></div>
+    <div class="bar-row"><div class="cat">Coding agent</div><div class="track"><div class="fill" style="width:6.4%"></div></div><div class="val">6</div></div>
+    <div class="bar-row"><div class="cat">Study &amp; whiteboard</div><div class="track"><div class="fill" style="width:6.4%"></div></div><div class="val">6</div></div>
+    <div class="bar-row"><div class="cat">Email</div><div class="track"><div class="fill" style="width:4.3%"></div></div><div class="val">4</div></div>
+    <div class="bar-row"><div class="cat">Camera &amp; vision</div><div class="track"><div class="fill" style="width:4.3%"></div></div><div class="val">4</div></div>
+    <div class="bar-row"><div class="cat">Screen recording</div><div class="track"><div class="fill" style="width:4.3%"></div></div><div class="val">4</div></div>
+    <div class="bar-row"><div class="cat">Habits &amp; support</div><div class="track"><div class="fill" style="width:4.3%"></div></div><div class="val">4</div></div>
+    <div class="bar-row"><div class="cat">Drawing</div><div class="track"><div class="fill" style="width:3.2%"></div></div><div class="val">3</div></div>
+    <div class="bar-row"><div class="cat">Clipboard</div><div class="track"><div class="fill" style="width:3.2%"></div></div><div class="val">3</div></div>
+    <div class="bar-row"><div class="cat">Finance</div><div class="track"><div class="fill" style="width:3.2%"></div></div><div class="val">3</div></div>
+    <div class="bar-row"><div class="cat">Expense tracker</div><div class="track"><div class="fill" style="width:2.1%"></div></div><div class="val">2</div></div>
+    <div class="bar-row"><div class="cat">Weather</div><div class="track"><div class="fill" style="width:2.1%"></div></div><div class="val">2</div></div>
+    <div class="bar-row"><div class="cat">Live commentary</div><div class="track"><div class="fill" style="width:2.1%"></div></div><div class="val">2</div></div>
+    <div class="axis"><div></div><div class="sc"><span>0</span><span>24</span><span>47</span><span>71</span><span>94 tools</span></div><div></div></div>
+  </div>
+  <p class="muted" style="font-size:8.2pt; margin-top:2.5mm;">
+    Plus two categories that are yours to fill: <strong class="hl">Plugins</strong> and
+    <strong class="hl">MCP servers</strong>. New since 7.0: MAYA OS, Market Studio, MCP hosting, three
+    browsers, meetings on WhatsApp, coded agents, your own voice stack, Maya's own Hindi voice and a
+    low-end PC mode.
+  </p>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">03</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 4. MAYA OS ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">03 — MAYA OS</div></div>
+  <div class="eyebrow">The office <span class="new">NEW</span></div>
+  <h2 style="margin-top:2mm;">Watch your agents work</h2>
+  <p class="lead" style="margin-bottom:5mm;">
+    Maya's home screen is an office. She sits at the head desk; every job you hand out gets a worker
+    at a desk of their own — sub-agents, coded agents, the coding job, the browser mission — and every
+    move they make on screen is driven by the real state of that job. Nothing here is decoration.
+  </p>
+
+  <div class="shot"><img src="img/maya_os.jpg" alt="MAYA OS office view with six agents at work"></div>
+  <div class="cap">MAYA OS, the default shell: the team strip, the office, Agent Chat, tasks, files and a live system monitor.</div>
+
+  <div class="split" style="gap:6mm; margin-top:5mm; grid-template-columns: 1fr 1fr;">
+    <div class="rows" style="gap:3mm;">
+      <div class="row"><div class="num">01</div><div>
+        <h3 style="font-size:10.4pt;">Click any worker</h3>
+        <p style="font-size:8.8pt;">See its plan step by step, answer its question straight from the speech bubble, or stop it.</p></div></div>
+      <div class="row"><div class="num">02</div><div>
+        <h3 style="font-size:10.4pt;">Your team, your names</h3>
+        <p style="font-size:8.8pt;">Add Agent builds the team you want. Free members stroll and chat in the glass lounge — switch it off and an idle office draws nothing at all.</p></div></div>
+      <div class="row"><div class="num">03</div><div>
+        <h3 style="font-size:10.4pt;">Light on weak PCs</h3>
+        <p style="font-size:8.8pt;">Low-end PC mode starts Maya as a small floating orb with no heavy dashboard — the whole assistant, on a modest machine.</p></div></div>
+    </div>
+    <div>
+      <div class="shot" style="border-color:#1B2533;"><img src="img/maya_classic.jpg" alt="The classic HUD with the Maya neural core"></div>
+      <div class="cap">Prefer the classic look? The orb HUD comes back in blue or red — one switch in Settings, or just ask her.</div>
+    </div>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">04</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 5. THE MACHINE ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">04 — Your computer</div></div>
+  <div class="eyebrow">Run the machine</div>
+  <h2 style="margin-top:2mm;">Hands off the keyboard</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    Maya drives Windows the way you would — opening apps, finding and moving files, typing, pressing
+    keys, running terminal commands. She can also look at the screen and tell you what's on it.
+  </p>
+
+  <div class="cards c2">
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="26" height="18" rx="2"/><line x1="11" y1="28" x2="21" y2="28"/><line x1="16" y1="23" x2="16" y2="28"/>
+          <path d="M9 12l3 3-3 3"/><line x1="15" y1="18" x2="22" y2="18"/></svg></div>
+        <div class="ttl">PC control</div><div class="cnt">31 tools</div>
+      </div>
+      <p>Open, close, minimise and snap apps, press any hotkey, type text, run PowerShell, sleep or
+         restart the PC, dark mode, brightness and volume, clean temp files.</p>
+      <div class="says">
+        <div class="say">"Open Photoshop and maximise it."</div>
+        <div class="say">"Is folder me npm install chalao."</div>
+        <div class="say">"Brightness 40, volume 20."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9a2 2 0 0 1 2-2h7l3 3h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <circle cx="21" cy="18" r="4"/><line x1="24" y1="21" x2="27" y2="24"/></svg></div>
+        <div class="ttl">Files &amp; folders</div><div class="cnt">included</div>
+      </div>
+      <p>Find a file from a half-remembered name anywhere on the disk, search <em>inside</em> files,
+         batch-rename hundreds at once, zip and unzip, sort a messy folder by type, read a file aloud.</p>
+      <div class="says">
+        <div class="say">"Find last month's invoice PDF and open it."</div>
+        <div class="say">"Rename every photo in Downloads to trip-001."</div>
+        <div class="say">"Desktop saaf karo, type ke hisaab se."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="4" width="22" height="24" rx="2"/><path d="M11 4v6M21 4v6"/>
+          <path d="M10 17h5M10 22h12M17 17h5"/></svg></div>
+        <div class="ttl">Screen vision</div><div class="cnt">core</div>
+      </div>
+      <p>Maya looks at your screen and tells you what's there — reads an error dialog, summarises a
+         page, names the app in front, or drops a screenshot straight into a folder.</p>
+      <div class="says">
+        <div class="say">"What does this error say?"</div>
+        <div class="say">"Is contract ke key points padho."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="3" width="14" height="6" rx="2"/><path d="M9 6H6a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3"/>
+          <path d="M11 16h10M11 21h6"/></svg></div>
+        <div class="ttl">Clipboard &amp; spreadsheets</div><div class="cnt">3 + editor</div>
+      </div>
+      <p>Read the clipboard aloud, browse its history, clear it. Edit Excel sheets by voice — change
+         cells, add rows, apply formulas, turn raw data into a dashboard.</p>
+      <div class="says">
+        <div class="say">"What did I copy three items ago?"</div>
+        <div class="say">"Turn this sales sheet into a dashboard."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg></div>
+        <div class="ttl">Reminders &amp; scheduling</div><div class="cnt">core</div>
+      </div>
+      <p>One-off, timed or recurring reminders, spoken out loud when they fire — even straight after a
+         reboot. Schedule an <em>action</em>, not just a nudge: Maya runs a tool for you at 7 a.m.</p>
+      <div class="says">
+        <div class="say">"Every Monday at 9, remind me to invoice."</div>
+        <div class="say">"At 6 p.m., send Rohit the report."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/>
+          <circle cx="16" cy="16" r="5"/></svg></div>
+        <div class="ttl">System health</div><div class="cnt">analytics</div>
+      </div>
+      <p>Ask what's eating your CPU, how much RAM is free, or why the PC feels slow right now — the
+         answer comes in plain language, not a task-manager screenshot.</p>
+      <div class="says">
+        <div class="say">"PC itna slow kyun hai abhi?"</div>
+        <div class="say">"How's my system health?"</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">05</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 6. ONE COMMAND ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">05 — One command, the whole job</div></div>
+  <div class="eyebrow">Workflows <span class="new">NEW</span></div>
+  <h2 style="margin-top:2mm;">One sentence. Five apps. Done.</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    Some jobs are five apps and ten clicks. Maya does them as one command — and then tells you
+    exactly what was done, step by step, so nothing is a guess.
+  </p>
+
+  <div class="cards c2">
+    <div class="card blue">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="12" height="10" rx="1.5"/><rect x="17" y="5" width="12" height="10" rx="1.5"/>
+          <rect x="3" y="17" width="26" height="10" rx="1.5"/></svg></div>
+        <div class="ttl">Modes &amp; window layout</div>
+      </div>
+      <p>Save a "mode": your settings, your music, the browser windows you need and every window
+         snapped to its place on screen. Say its name and the whole desk is back, with a ✓ or ✗ for
+         each step.</p>
+      <div class="says">
+        <div class="say">"Coding mode on."</div>
+        <div class="say">"VS Code left, Chrome right."</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="16" rx="2"/><path d="M21 13l8-4v14l-8-4"/></svg></div>
+        <div class="ttl">Meetings, sent on WhatsApp</div>
+      </div>
+      <p>Maya makes the Google Meet link in your own Chrome, sends it to the people you name on
+         WhatsApp and sets the reminder. She says "sent" only after WhatsApp confirms it.</p>
+      <div class="says">
+        <div class="say">"Kal 4 baje Rahul aur Amit ke saath meeting set karo."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c3 3.5 4.5 7.5 4.5 12S19 24.5 16 28"/>
+          <path d="M22 22l6 6M28 22v6h-6"/></svg></div>
+        <div class="ttl">Share your localhost</div>
+      </div>
+      <p>Building a site on your PC? One sentence gives it a public link through a secure tunnel, so
+         a client can open it on their phone. It switches itself off after an hour.</p>
+      <div class="says">
+        <div class="say">"Port 3000 share karo, link do."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9V5h4M24 5h4v4M28 23v4h-4M8 27H4v-4"/><path d="M11 16h10M16 11v10"/></svg></div>
+        <div class="ttl">Snip &amp; the inline writer</div><div class="cnt">Pro</div>
+      </div>
+      <p><strong class="hl">Ctrl+Alt+X</strong> snips any part of the screen to the clipboard.
+         <strong class="hl">Ctrl+Alt+Space</strong> writes into whatever app you're in — mail, form,
+         chat — right at the cursor, and never presses Enter for you.</p>
+      <div class="says">
+        <div class="say">"Is mail ka polite reply likh do."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="11" height="11" rx="2"/><rect x="17" y="4" width="11" height="7" rx="2"/>
+          <rect x="17" y="13" width="11" height="15" rx="2"/><rect x="4" y="17" width="11" height="11" rx="2"/></svg></div>
+        <div class="ttl">Desktop widgets</div><div class="cnt">Pro</div>
+      </div>
+      <p>Ask for a little live panel — a countdown, a checklist, a converter — and Maya builds it as a
+         floating widget on your desktop. Widgets get no network access, by design.</p>
+      <div class="says">
+        <div class="say">"Exam tak ka countdown widget bana do."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 5h22v16H11l-6 6z"/><path d="M10 11h12M10 15h8"/></svg></div>
+        <div class="ttl">Daily briefing</div><div class="cnt">core</div>
+      </div>
+      <p>Where you left off yesterday, your channel's growth overnight, and today's top headlines —
+         in one breath, the moment you sit down.</p>
+      <div class="says">
+        <div class="say">"Aaj kya scene hai? Briefing do."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:5mm;">
+    <p><strong class="hl">One command stays one job.</strong> Maya won't spin up a slow agent for something
+       one tool can finish, and a step that's already done is never done twice — no second meeting link,
+       no double message.</p>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">06</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 7. COMMUNICATION ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">06 — Talking to people</div></div>
+  <div class="eyebrow">Communication</div>
+  <h2 style="margin-top:2mm;">Messages, mail, and your phone</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    Maya reaches the people you need to reach — through WhatsApp Desktop, your inbox, your own
+    Telegram bot, and a paired Android phone she can call, ask and control from your PC.
+  </p>
+
+  <div class="cards c3" style="margin-bottom:5mm;">
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 15.5c0 6.4-5.4 11.5-12 11.5a12.6 12.6 0 0 1-5.3-1.1L4 28l2.3-6.3A11 11 0 0 1 4 15.5C4 9.1 9.4 4 16 4s12 5.1 12 11.5z"/></svg></div>
+        <div class="ttl">WhatsApp</div><div class="cnt">8</div>
+      </div>
+      <p>Message anyone by name, attach a file or a whole folder, read unread chats aloud, place a
+         call. Maya opens only the chat that names that person, checks your text is in the box, and
+         says "sent" only when it's gone.</p>
+      <div class="says">
+        <div class="say">"Mummy ko kal ki photos bhejo."</div>
+        <div class="say">"Who messaged me? Read them."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7" width="26" height="18" rx="2"/><path d="M3 9l13 9 13-9"/></svg></div>
+        <div class="ttl">Email</div><div class="cnt">4</div>
+      </div>
+      <p>Hear your unread mail summarised, dictate and send a new email, reply to a thread in your own
+         words, and clear the spam folder — without opening a mail client.</p>
+      <div class="says">
+        <div class="say">"Any important email today?"</div>
+        <div class="say">"Reply: I'll review it tonight."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 8h19a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/>
+          <path d="M5 8a3 3 0 0 1 3-3h13v3"/><circle cx="22" cy="18" r="1.6"/></svg></div>
+        <div class="ttl">Expenses</div><div class="cnt">2</div>
+      </div>
+      <p>Maya reads the bank, UPI, card and order mails already in your inbox, pulls out the real
+         transactions and answers spending questions out loud — totals, top merchants, categories.</p>
+      <div class="says">
+        <div class="say">"Aaj kitna kharcha hua?"</div>
+        <div class="say">"What did last month go on?"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card blue" style="flex:none;">
+    <div class="top">
+      <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="14" height="28" rx="3"/><line x1="14" y1="26" x2="18" y2="26"/>
+        <path d="M25 9a8 8 0 0 1 0 14" opacity=".5"/></svg></div>
+      <div class="ttl">Phone link — Maya reaches into your Android</div><div class="cnt">QR pairing</div>
+    </div>
+    <p style="margin-bottom:1mm;">
+      Scan a QR code once and your phone joins the same Maya. From your desktop you can
+      <strong class="hl">ask your phone a question</strong> and hear the answer here,
+      <strong class="hl">place a live voice call</strong> to it, run a <strong class="hl">duet call</strong>
+      where desktop Maya and phone Maya talk to each other, or <strong class="hl">control the phone</strong>
+      directly. It works the other way too: <strong class="hl">even with the Maya app closed</strong>, your
+      phone can still lock the PC, set the volume, put it to sleep or wake Maya up.
+    </p>
+    <div class="says" style="border-top-color:#C9DCF0;">
+      <div class="say">"Phone se poocho OTP aaya kya."</div>
+      <div class="say">"Call my phone — I left it upstairs."</div>
+      <div class="say">"Open Instagram on my phone."</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:5mm;">
+    <p><strong class="hl">Your own Telegram bot.</strong> Make a bot in two minutes, paste its token,
+       pair it with a 6-digit code — then message Maya from anywhere in text <em>or</em> voice notes.
+       She runs her real tools on this PC and replies, with whichever AI brain you picked. No shared
+       server in the middle, and it keeps working with the desktop app closed.</p>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">07</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 8. WEB, DOCS, STUDY ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">07 — Knowledge work</div></div>
+  <div class="eyebrow">Research · Documents · Study</div>
+  <h2 style="margin-top:2mm;">She reads, writes, and files it for you</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    Point Maya at the open web or at your own document library. She browses on her own, pulls the
+    facts, and hands back a finished Word doc, PDF, spreadsheet — or just tells you.
+  </p>
+
+  <div class="cards c2">
+    <div class="card blue">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c3 3.5 4.5 7.5 4.5 12S19 24.5 16 28c-3-3.5-4.5-7.5-4.5-12S13 7.5 16 4z"/></svg></div>
+        <div class="ttl">Three browsers, three jobs at once</div><div class="cnt">core</div>
+      </div>
+      <p><strong class="hl">Chrome, Edge or Firefox</strong> — your default is respected, or just name
+         one. The browser agent runs up to three missions side by side, each in its own tab, with your
+         logins intact. Shopping pages are read as <em>data</em> — price, MRP, rating, ads flagged —
+         so "cheapest 4-star under ₹2,000" is computed, not guessed.</p>
+      <div class="says">
+        <div class="say">"Flipkart pe 8 number ka black shoe dhoondho, 2000 ke andar."</div>
+        <div class="say">"Compare these three laptops and tell me which wins."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4h12l6 6v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M19 4v6h6"/>
+          <path d="M11 17h10M11 22h7"/></svg></div>
+        <div class="ttl">Documents</div><div class="cnt">12 tools</div>
+      </div>
+      <p>Word docs, PDFs, spreadsheets and résumés from a spoken brief — Hindi typeset correctly, not
+         as broken letters. Index a folder of your own files and ask questions across all of them. A
+         <strong class="hl">document agent</strong> handles long multi-file jobs.</p>
+      <div class="says">
+        <div class="say">"Make me a two-page résumé from my facts."</div>
+        <div class="say">"Search my indexed papers for anything on CVD."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="9" r="5"/><path d="M6 28a10 10 0 0 1 20 0"/>
+          <path d="M27 6l3-3M29 11h3" opacity=".6"/></svg></div>
+        <div class="ttl">Research agent</div><div class="cnt">deep dive</div>
+      </div>
+      <p>Give Maya a topic and walk away. She plans the research, visits and cross-checks sources, and
+         comes back with a structured, cited report as a real document.</p>
+      <div class="says">
+        <div class="say">"Research the EV battery supply chain. Write it up."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="26" height="19" rx="2"/><path d="M8 18l4-5 3 3 4-6 5 8"/>
+          <path d="M13 28h6" /></svg></div>
+        <div class="ttl">Whiteboard &amp; drawing</div><div class="cnt">9 tools</div>
+      </div>
+      <p>Maya opens a whiteboard and <em>draws while she explains</em> — diagrams, equations,
+         flowcharts. Or ask for a labelled drawing: every part named and arrowed, saved as a picture.</p>
+      <div class="says">
+        <div class="say">"Explain how a transformer works. Draw it."</div>
+        <div class="say">"Dil ka diagram banao, sab parts label karke."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards c3" style="margin-top:4.5mm;">
+    <div class="card tight">
+      <div class="top"><div class="ttl">Search with no setup</div></div>
+      <p>Web search and the research agent fall back to a free search engine when no search key is set.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Read anything</div></div>
+      <p>A long PDF, a Word file or a web page — get the gist, or just the one line you needed.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Excel to dashboard</div></div>
+      <p>Hand over an Excel export and get back a clean, readable dashboard of what's in it.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:4.5mm;">
+    <p><strong class="hl">Everything she makes is kept.</strong> Documents, reports and drawings land in
+       a ledger of creations — "kal wali report kholo" opens it again, weeks later.</p>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">08</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 9. MARKET STUDIO ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">08 — Market Studio &amp; the Stage</div></div>
+  <div class="eyebrow">Explain anything, on screen <span class="new">NEW</span></div>
+  <h2 style="margin-top:2mm;">She draws while she talks</h2>
+  <p class="lead" style="margin-bottom:5mm;">
+    Ask <strong class="hl">"Reliance ka chart samjhao aur news bhi"</strong> and a chart opens in your
+    browser. As Maya names each level, it draws itself on the chart — support, resistance, the pattern,
+    the news — in step with her voice.
+  </p>
+
+  <div style="flex:none; margin-bottom:5mm;">
+    <svg viewBox="0 0 620 176" width="100%" height="50mm" aria-label="Market Studio illustration">
+      <rect x="0" y="0" width="620" height="176" rx="10" fill="#0A0F18"/>
+      <g stroke="#1B2533" stroke-width="1">
+        <line x1="14" y1="40" x2="446" y2="40"/><line x1="14" y1="80" x2="446" y2="80"/>
+        <line x1="14" y1="120" x2="446" y2="120"/><line x1="14" y1="160" x2="446" y2="160"/>
+      </g>
+      <!-- candles -->
+      <g stroke-width="1.3">
+        <g stroke="#5B6470" fill="#5B6470">
+          <line x1="30" y1="99" x2="30" y2="115"/><rect x="25.5" y="104" width="9" height="6"/>
+          <line x1="48" y1="105" x2="48" y2="123"/><rect x="43.5" y="110" width="9" height="8"/>
+          <line x1="66" y1="113" x2="66" y2="126"/><rect x="61.5" y="118" width="9" height="3"/>
+          <line x1="192" y1="49" x2="192" y2="67"/><rect x="187.5" y="54" width="9" height="8"/>
+          <line x1="210" y1="57" x2="210" y2="79"/><rect x="205.5" y="62" width="9" height="12"/>
+          <line x1="228" y1="69" x2="228" y2="93"/><rect x="223.5" y="74" width="9" height="14"/>
+          <line x1="246" y1="83" x2="246" y2="107"/><rect x="241.5" y="88" width="9" height="14"/>
+          <line x1="264" y1="97" x2="264" y2="119"/><rect x="259.5" y="102" width="9" height="12"/>
+          <line x1="282" y1="109" x2="282" y2="126"/><rect x="277.5" y="114" width="9" height="7"/>
+          <line x1="408" y1="46" x2="408" y2="65"/><rect x="403.5" y="51" width="9" height="9"/>
+          <line x1="426" y1="55" x2="426" y2="75"/><rect x="421.5" y="60" width="9" height="10"/>
+        </g>
+        <g stroke="#1795FD" fill="#1795FD">
+          <line x1="84" y1="107" x2="84" y2="126"/><rect x="79.5" y="112" width="9" height="9"/>
+          <line x1="102" y1="95" x2="102" y2="117"/><rect x="97.5" y="100" width="9" height="12"/>
+          <line x1="120" y1="83" x2="120" y2="105"/><rect x="115.5" y="88" width="9" height="12"/>
+          <line x1="138" y1="71" x2="138" y2="93"/><rect x="133.5" y="76" width="9" height="12"/>
+          <line x1="156" y1="59" x2="156" y2="81"/><rect x="151.5" y="64" width="9" height="12"/>
+          <line x1="174" y1="49" x2="174" y2="69"/><rect x="169.5" y="54" width="9" height="10"/>
+          <line x1="300" y1="105" x2="300" y2="126"/><rect x="295.5" y="110" width="9" height="11"/>
+          <line x1="318" y1="91" x2="318" y2="115"/><rect x="313.5" y="96" width="9" height="14"/>
+          <line x1="336" y1="77" x2="336" y2="101"/><rect x="331.5" y="82" width="9" height="14"/>
+          <line x1="354" y1="63" x2="354" y2="87"/><rect x="349.5" y="68" width="9" height="14"/>
+          <line x1="372" y1="51" x2="372" y2="73"/><rect x="367.5" y="56" width="9" height="12"/>
+          <line x1="390" y1="46" x2="390" y2="61"/><rect x="385.5" y="51" width="9" height="5"/>
+        </g>
+      </g>
+      <!-- levels -->
+      <line x1="16" y1="127" x2="446" y2="127" stroke="#1795FD" stroke-width="2" stroke-dasharray="7 5"/>
+      <line x1="16" y1="45" x2="446" y2="45" stroke="#F59E0B" stroke-width="2" stroke-dasharray="7 5"/>
+      <g fill="none" stroke="#1795FD" stroke-width="1.8"><circle cx="66" cy="127" r="6"/><circle cx="282" cy="127" r="6"/></g>
+      <g fill="none" stroke="#F59E0B" stroke-width="1.8"><circle cx="174" cy="47" r="6"/><circle cx="390" cy="45" r="6"/></g>
+      <rect x="20" y="132" width="64" height="16" rx="4" fill="#0E2A4A"/>
+      <text x="52" y="143.5" text-anchor="middle" font-family="Segoe UI" font-size="8.5" font-weight="700" fill="#8CC8FF" letter-spacing="1">SUPPORT</text>
+      <rect x="20" y="22" width="80" height="16" rx="4" fill="#3A2A0B"/>
+      <text x="60" y="33.5" text-anchor="middle" font-family="Segoe UI" font-size="8.5" font-weight="700" fill="#FCD34D" letter-spacing="1">RESISTANCE</text>
+
+      <!-- voice panel -->
+      <rect x="460" y="16" width="146" height="144" rx="8" fill="#111A27" stroke="#22303A"/>
+      <circle cx="476" cy="33" r="5" fill="#1795FD"/>
+      <text x="486" y="36.5" font-family="Segoe UI" font-size="9" font-weight="700" fill="#fff">Maya is speaking</text>
+      <text x="472" y="58" font-family="Segoe UI" font-size="9.6" font-style="italic" fill="#CBD0D6">"…price teen baar</text>
+      <text x="472" y="72" font-family="Segoe UI" font-size="9.6" font-style="italic" fill="#CBD0D6">yahan se uchhla —</text>
+      <text x="472" y="86" font-family="Segoe UI" font-size="9.6" font-style="italic" font-weight="700" fill="#8CC8FF">yahi support hai."</text>
+      <g stroke="#1795FD" stroke-width="2" stroke-linecap="round" opacity=".9">
+        <line x1="474" y1="110" x2="474" y2="116"/><line x1="482" y1="104" x2="482" y2="122"/>
+        <line x1="490" y1="108" x2="490" y2="118"/><line x1="498" y1="100" x2="498" y2="126"/>
+        <line x1="506" y1="106" x2="506" y2="120"/><line x1="514" y1="111" x2="514" y2="115"/>
+        <line x1="522" y1="103" x2="522" y2="123"/><line x1="530" y1="108" x2="530" y2="118"/>
+        <line x1="538" y1="101" x2="538" y2="125"/><line x1="546" y1="107" x2="546" y2="119"/>
+        <line x1="554" y1="110" x2="554" y2="116"/><line x1="562" y1="104" x2="562" y2="122"/>
+        <line x1="570" y1="109" x2="570" y2="117"/><line x1="578" y1="106" x2="578" y2="120"/>
+        <line x1="586" y1="111" x2="586" y2="115"/>
+      </g>
+      <text x="472" y="146" font-family="Segoe UI" font-size="8.2" fill="#8F959C">word "support" → line drawn</text>
+    </svg>
+  </div>
+
+  <div class="cards c3" style="margin-bottom:4.5mm;">
+    <div class="card tight">
+      <div class="top"><div class="ttl">Numbers from data</div></div>
+      <p>Every level is computed from real market data, time-stamped — never invented by the AI. Every
+         price on the chart sits inside its candles.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Teaching, never tips</div></div>
+      <p>Maya explains; she never gives a buy or sell call. Paper trading is a practice ledger with no
+         route to a real order.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">The Stage</div></div>
+      <p>Any topic becomes a show: Maya writes it, and each point, step or graph appears on stage
+         exactly as she reaches it. Made for explainer reels.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Dictation notepad</div></div>
+      <p>Speak and a clean page fills up — polished sentence by sentence. Slips, fillers and swear
+         words never reach the paper.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Screen overlay</div></div>
+      <p>She can draw on top of any window to explain it, or run live subtitles under her own voice —
+         click-through, gone when she's done.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">One-shot makers</div></div>
+      <p>"Explain this code", "dashboard from this CSV", "compare these products", "make a meme",
+         "make a card" — each one a single command.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong class="hl">Record it as a reel.</strong> A 9:16 Studio window is ready for your screen
+       recorder, the cursor glides instead of jumping, and a multi-agent "analyst desk" simulation can
+       debate a stock — clearly labelled a simulation, not advice.</p>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">09</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 10. CREATOR SUITE ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">09 — Creator suite</div></div>
+  <div class="eyebrow">For people who publish</div>
+  <h2 style="margin-top:2mm;">A producer who never sleeps</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    Maya was built by a creator, for creators. She records the screen, co-hosts live, uploads the
+    video, makes the thumbnail art, then reads you the numbers the next morning.
+  </p>
+
+  <div class="cards c3" style="margin-bottom:4.5mm;">
+    <div class="card">
+      <div class="top"><div class="ttl">YouTube control</div><div class="cnt">10</div></div>
+      <p>Search and play — she names the real title and channel — skip, pause, download a track, and
+         <strong class="hl">upload a finished video</strong> with title, description and tags.</p>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">Channel analytics</div><div class="cnt">8</div></div>
+      <p>Subscribers, views, recent uploads, growth since your last snapshot, and
+         <strong class="hl">audience sentiment</strong> mined from comments.</p>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">Screen recording</div><div class="cnt">4</div></div>
+      <p>Start, pause, resume and stop a recording on command, and check its status mid-take without
+         breaking your flow.</p>
+    </div>
+  </div>
+
+  <div class="cards c2" style="margin-bottom:4.5mm;">
+    <div class="card blue">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="3" width="18" height="26" rx="2"/><circle cx="16" cy="13" r="4.5"/><path d="M10 25a6 6 0 0 1 12 0"/></svg></div>
+        <div class="ttl">Photo studio</div><div class="cnt">13 tools</div>
+      </div>
+      <p>Passport and ID photos from any picture: Maya finds the face, crops to the real official size,
+         cuts out the person, swaps the background, adds the border, compresses under a form's 50 KB
+         limit, cleans up a signature scan, and lays out eight copies on a 4×6 print sheet.</p>
+      <div class="says" style="border-top-color:#C9DCF0;">
+        <div class="say">"Is photo se passport size bana do, white background."</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="26" height="22" rx="2"/><circle cx="11" cy="12" r="3"/><path d="M3 23l8-7 6 5 4-3 8 6"/></svg></div>
+        <div class="ttl">Image generation</div><div class="cnt">3 engines</div>
+      </div>
+      <p>Thumbnails, posters, art: Maya uses your own ChatGPT subscription in your browser by default,
+         or Gemini, or OpenAI with your key — and she always tells you which one made the picture.</p>
+      <div class="says">
+        <div class="say">"Episode 12 ke liye thumbnail bana do."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards c3">
+    <div class="card">
+      <div class="top"><div class="ttl">Live commentary</div><div class="cnt">2</div></div>
+      <p>Maya watches your screen and reacts out loud while you play, code or demo — no dead air on a
+         stream.</p>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">Music</div><div class="cnt">8</div></div>
+      <p>Play, pause and skip in any media app, favourites and taste, so "something for focus" lands.</p>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">Camera &amp; faces</div><div class="cnt">4</div></div>
+      <p>Look through the webcam, describe the scene, take a photo, recognise people you've introduced.</p>
+    </div>
+  </div>
+
+  <div class="cards c2" style="margin-top:4.5mm;">
+    <div class="card">
+      <div class="top"><div class="ttl">Finance</div><div class="cnt">3</div></div>
+      <p>Live stock quotes, ticker search and price history, read aloud while you keep working.</p>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">Weather</div><div class="cnt">2</div></div>
+      <p>Current conditions and a forecast for wherever you actually are — no city typing needed.</p>
+    </div>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">10</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 11. CODING AGENT ══════════════════════════ -->
+<section class="page dark">
+  <div class="hdr" style="border-bottom-color:rgba(255,255,255,.12)">
+    <div class="who" style="color:#fff">MAYA<span style="color:var(--brand-lite)">.</span></div>
+    <div class="sec" style="color:#81888E">10 — The coding agent</div>
+  </div>
+
+  <div class="eyebrow">Build software by talking</div>
+  <h2 style="margin-top:2mm; font-size:22pt; max-width:150mm;">
+    Describe the app. Watch it get written.
+  </h2>
+  <p class="lead" style="color:#BAC0C6; margin-bottom:5mm;">
+    Maya's coding agent scaffolds and edits real projects on disk. Say what you want; she opens VS Code,
+    works where you can <em>see every step</em>, and tells you when it's done — or when the build broke
+    and she's fixing it. Pick your engine: <strong style="color:#fff">Claude Code</strong> (default, on
+    your existing subscription) or <strong style="color:#fff">HunterCode</strong>.
+  </p>
+
+  <div style="margin-bottom:4mm; flex:none;">
+    <svg viewBox="0 0 620 148" width="100%" height="29mm" aria-label="Coding agent flow">
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+        <path d="M0,0 L7,3.2 L0,6.4 z" fill="#1795FD"/></marker></defs>
+      <g font-family="Segoe UI">
+        <rect x="2"   y="35" width="106" height="58" rx="8" fill="#0A0F18" stroke="#22303A"/>
+        <text x="55" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">You speak</text>
+        <text x="55" y="76" text-anchor="middle" font-size="9" fill="#8F959C">"build a todo app"</text>
+        <line x1="112" y1="64" x2="146" y2="64" stroke="#1795FD" stroke-width="1.8" marker-end="url(#ar2)"/>
+        <rect x="152" y="35" width="106" height="58" rx="8" fill="#0A0F18" stroke="#22303A"/>
+        <text x="205" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Plan</text>
+        <text x="205" y="76" text-anchor="middle" font-size="9" fill="#8F959C">files · stack · steps</text>
+        <line x1="262" y1="64" x2="296" y2="64" stroke="#1795FD" stroke-width="1.8" marker-end="url(#ar2)"/>
+        <rect x="302" y="28" width="106" height="72" rx="8" fill="#1795FD" stroke="#1795FD"/>
+        <text x="355" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Write &amp; run</text>
+        <text x="355" y="72" text-anchor="middle" font-size="9" fill="#D9E9FF">live, in front</text>
+        <text x="355" y="86" text-anchor="middle" font-size="9" fill="#D9E9FF">of you</text>
+        <line x1="412" y1="64" x2="446" y2="64" stroke="#1795FD" stroke-width="1.8" marker-end="url(#ar2)"/>
+        <rect x="452" y="35" width="106" height="58" rx="8" fill="#0A0F18" stroke="#22303A"/>
+        <text x="505" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Self-fix</text>
+        <text x="505" y="76" text-anchor="middle" font-size="9" fill="#8F959C">reads errors, retries</text>
+        <path d="M505 99 v10 a6 6 0 0 1 -6 6 H61 a6 6 0 0 1 -6 -6 v-10"
+              stroke="#3A4A5A" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+        <text x="280" y="137" text-anchor="middle" font-size="8.6" fill="#6C737A">lessons learned, remembered for next time</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="split" style="gap:8mm;">
+    <div class="rows" style="gap:3mm;">
+      <div class="row"><div class="num">01</div><div>
+        <h3>Two modes</h3>
+        <p style="color:#A6ADB3">Quiet mode works in the background. Visible mode works in front of
+        you, then writes a summary Maya reads back aloud.</p></div></div>
+      <div class="row"><div class="num">02</div><div>
+        <h3>It notices when it breaks</h3>
+        <p style="color:#A6ADB3">A terminal watcher reads build and runtime errors as they scroll past —
+        Maya tells you the build failed, and usually that she has already fixed it.</p></div></div>
+      <div class="row"><div class="num">03</div><div>
+        <h3>Ask your codebase <span class="new">NEW</span></h3>
+        <p style="color:#A6ADB3">"Login kahan hota hai?" — answered from the code itself, with file and
+        line. Or open the whole project as an explorable 3D map.</p></div></div>
+      <div class="row"><div class="num">04</div><div>
+        <h3>Quick code, quick share</h3>
+        <p style="color:#A6ADB3">A one-file script is just written, no agent needed — and a running
+        localhost gets a public link in one sentence.</p></div></div>
+    </div>
+
+    <div>
+      <div class="callout" style="margin-bottom:5mm;">
+        <p style="color:#CBD0D6"><strong style="color:#fff">"Maya, build me a Flask API with JWT auth,
+        SQLite and a Dockerfile. Put it in a new project."</strong></p>
+      </div>
+      <p style="color:#9CA2A9; font-size:9.2pt; margin-bottom:4mm;">
+        Maya creates the project folder, picks the stack, writes every file, installs dependencies,
+        runs it, checks the endpoint answers, and tells you the port — while you make coffee.
+      </p>
+      <table class="kv">
+        <tr><td>Coding engine</td><td>Claude Code · or HunterCode</td></tr>
+        <tr><td>Projects live in</td><td>~/MayaProjects</td></tr>
+        <tr><td>Editor</td><td>VS Code</td></tr>
+        <tr><td>Long jobs</td><td>Run in the background</td></tr>
+        <tr><td>On completion</td><td>Maya announces it mid-chat</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-top:5mm; border:1px solid rgba(255,255,255,.14); border-radius:3mm; padding:4.2mm 5.5mm;
+              background:rgba(255,255,255,.03); flex:none;">
+    <div style="display:flex; align-items:center; gap:3mm; margin-bottom:2mm;">
+      <svg width="6mm" height="6mm" viewBox="0 0 32 32" fill="none" stroke="#1795FD" stroke-width="1.9"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 19a6 6 0 0 0 9 .6l4-4a6 6 0 0 0-8.5-8.5l-2.3 2.3"/>
+        <path d="M19 13a6 6 0 0 0-9-.6l-4 4a6 6 0 0 0 8.5 8.5l2.3-2.3"/>
+      </svg>
+      <h3 style="font-size:12pt;">Bring your own model — every API key has a Test button</h3>
+    </div>
+    <p style="color:#A6ADB3; font-size:9pt; line-height:1.5; margin-bottom:3mm;">
+      Maya is not locked to one AI vendor. Agents, documents, research — even her voice conversation —
+      can run on <strong style="color:#fff">any OpenAI-compatible endpoint</strong>, on Claude through
+      its native API, or on a model running on your own PC. Paste a URL, a model id and a key, press
+      Test, and Maya switches over.
+    </p>
+    <div style="display:flex; gap:1.8mm; flex-wrap:wrap;">
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">Gemini</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">Claude</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">OpenAI</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">DeepSeek</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">OpenRouter</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">Groq</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">Ollama</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">LM Studio</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm;">llama.cpp</span>
+      <span class="chip" style="font-size:7.8pt; padding:1.1mm 3mm; border-color:rgba(23,149,253,.5); color:#8AB9FF;">…any compatible API</span>
+    </div>
+  </div>
+
+  <div class="foot" style="border-top-color:rgba(255,255,255,.12); color:#6C737A">
+    <div>Maya 8.1 — Capability Brochure</div><div class="pg" style="color:#BAC0C6">11</div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════ 12. AGENT FLEET ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">11 — The agent fleet</div></div>
+  <div class="eyebrow">Delegation · Agents</div>
+  <h2 style="margin-top:2mm; max-width:155mm;">She doesn't do the big jobs herself.<br>She <span style="color:var(--brand)">sends someone.</span></h2>
+  <p class="lead" style="margin-bottom:5mm;">
+    A voice assistant that blocks for twenty minutes isn't an assistant. Give Maya something heavy and
+    she hands it to a background agent, keeps talking to you, and speaks up when it lands. Ask for five
+    things at once and <strong class="hl">five agents work in parallel</strong>.
+  </p>
+
+  <div class="cards c2" style="margin-bottom:4.5mm;">
+    <div class="card blue">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="6" r="3.5"/><circle cx="6" cy="26" r="3.5"/><circle cx="16" cy="26" r="3.5"/><circle cx="26" cy="26" r="3.5"/>
+          <path d="M16 10v6M16 16H6v6M16 16h10v6M16 16v6"/></svg></div>
+        <div class="ttl">Sub-agents that see it through</div><div class="cnt">core</div>
+      </div>
+      <p>A sub-agent plans the job and runs it with <strong class="hl">every tool in Maya's catalog</strong>.
+         A big job splits into sub-missions. If it needs a decision it asks you and waits — it never
+         guesses. A follow-up like "white nahi, black" goes into the same job, not a new one. If the
+         PC restarts mid-job, the mission picks up where it stopped — and every mission leaves a
+         written summary.</p>
+      <div class="says" style="border-top-color:#C9DCF0;">
+        <div class="say">"Take these five topics and write me a report on each."</div>
+        <div class="say">"Kaam kahan tak pahuncha?"</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 10l-6 6 6 6M22 10l6 6-6 6M18 6l-4 20"/></svg></div>
+        <div class="ttl">Coded agents — "ek agent banao"</div><div class="cnt">NEW</div>
+      </div>
+      <p>Describe an agent and Maya writes it as real Python in a folder you own, tests it in a
+         sandbox, registers it and runs it whenever you ask. It's yours to
+         open and edit in VS Code. No extra login or account needed.</p>
+      <div class="says">
+        <div class="say">"Ek agent banao jo gold ka rate check karke bataye."</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:1mm;">Who gets the job</h3>
+  <p class="muted" style="font-size:8.4pt; margin-bottom:3mm;">
+    Maya picks the right agent for the task — you never name one unless you want to.
+  </p>
+
+  <div class="cards c3" style="margin-bottom:4.5mm;">
+    <div class="card tight">
+      <div class="top"><div class="ttl">Browser agent</div></div>
+      <p>Up to three web missions at once, each in its own tab, in the browser you use.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Desktop agent</div></div>
+      <p>The same for native Windows apps — look, act, look again, until it's done.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Research agent</div></div>
+      <p>Plans a deep dive, cross-checks sources, hands back a real Word doc or PDF.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Document agent</div></div>
+      <p>Long multi-file document jobs — draft, format, export, file it away.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Coding agent</div></div>
+      <p>Ships real software with Claude Code or HunterCode, in front of you.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Tool builder</div></div>
+      <p>Missing a tool mid-mission? She writes one — and its source is checked before it runs.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong class="hl">Nothing blocks the conversation.</strong> Agents run on the same professional
+       harness that powers Claude Code, through Maya's own endpoint — no extra key. Up to six run at
+       once and the rest wait their turn, so your PC never chokes. Maya keeps chatting and cuts in the
+       moment a job finishes, fails, or needs you.</p>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">12</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 13. SHE GROWS — 1000+ ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">12 — She grows</div></div>
+  <div class="eyebrow">MCP · Plugins · Skills · Macros</div>
+  <h2 style="margin-top:2mm;">314 built in. <span style="color:var(--brand)">1000+ a paste away.</span></h2>
+  <p class="lead" style="margin-bottom:5mm;">
+    Most assistants ship with a fixed list. Maya plugs into the whole MCP world, takes your plugins,
+    installs skills — and writes new abilities herself when you ask.
+  </p>
+
+  <div class="card blue" style="flex:none; margin-bottom:5mm;">
+    <div class="top">
+      <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/>
+        <rect x="4" y="18" width="10" height="10" rx="2"/><path d="M23 18v10M18 23h10"/></svg></div>
+      <div class="ttl">MCP servers — Maya is an MCP host <span class="new">NEW</span></div><div class="cnt">16 one-click</div>
+    </div>
+    <p>MCP servers are how the world's apps now hand their tools to an AI. Maya has a whole tab for
+       them: install a popular server in one click, paste a config straight from
+       <strong class="hl">Claude Desktop, VS Code or OpenAI</strong>, or type a command or URL. Every
+       tool the server offers becomes something you can say. Keys stay in that server's own settings,
+       and a server Maya starts is closed when Maya closes.</p>
+    <div class="lchips" style="margin-top:1.5mm;">
+      <span class="lchip b">GitHub</span><span class="lchip b">Notion</span><span class="lchip b">Slack</span>
+      <span class="lchip b">Playwright</span><span class="lchip b">Google Maps</span><span class="lchip b">Brave Search</span>
+      <span class="lchip b">Filesystem</span><span class="lchip b">SQLite</span><span class="lchip b">Knowledge graph</span>
+      <span class="lchip b">Context7 docs</span><span class="lchip b">DeepWiki</span><span class="lchip b">Fetch</span>
+      <span class="lchip b">Time zones</span><span class="lchip b">Sequential thinking</span><span class="lchip b">MT5 trading hub</span>
+      <span class="lchip">+ any of 1000s more</span>
+    </div>
+  </div>
+
+  <div class="rows" style="margin-bottom:5mm;">
+    <div class="row"><div class="num">01</div><div>
+      <h3>Self-authored skills <span class="muted" style="font-weight:400">— 12 tools</span></h3>
+      <p>Ask for a capability she doesn't have. Maya writes the code, tests it, versions it and
+         installs it — into a folder you own. If a skill misbehaves later, she improves it or rolls it
+         back to the last version that worked.</p>
+      <p style="font-style:italic; color:var(--ink); margin-top:1.2mm;">"Maya, HEIC photos ko JPEG me badalna seekh lo."</p>
+    </div></div>
+
+    <div class="row"><div class="num">02</div><div>
+      <h3>Skill &amp; plugin marketplaces</h3>
+      <p>Browse open-source catalogs and install with a sentence — or pull from a GitHub repo, a folder
+         or a zip. Python skills that run code, prompt skills that teach her a new way of thinking.</p>
+      <p style="font-style:italic; color:var(--ink); margin-top:1.2mm;">"Skill marketplace dikhao. PDF wala install karo."</p>
+    </div></div>
+
+    <div class="row"><div class="num">03</div><div>
+      <h3>Plugins for developers</h3>
+      <p>Drop in a Python file with a <code class="k">MAYA_PLUGIN</code> dict — by file, by GitHub URL or
+         from the marketplace — and your own functions become voice commands. No fork, no rebuild.</p>
+    </div></div>
+
+    <div class="row"><div class="num">04</div><div>
+      <h3>Macros — teach by doing <span class="muted" style="font-weight:400">— 13 tools</span></h3>
+      <p>Hit record, do the task once with your own hands, say stop. Maya keeps the steps as a named
+         macro she can replay, edit, duplicate, schedule, export or share.</p>
+      <p style="font-style:italic; color:var(--ink); margin-top:1.2mm;">"Record a macro. …Stop. Call it 'morning setup' and run it every day at 9."</p>
+    </div></div>
+  </div>
+
+  <div class="callout">
+    <p><strong class="hl">Safe by construction.</strong> Whatever a plug-in is called, Maya's guards
+       read what it is about to do: an agent never spends money through an outside server on its own
+       plan, and a skill's source code is checked before it ever runs.</p>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">13</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 14. VOICE STACK ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">13 — Voice, brain, language</div></div>
+  <div class="eyebrow">Your voice stack <span class="new">NEW</span></div>
+  <h2 style="margin-top:2mm;">Pick her ears, her brain and her voice</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    Out of the box Maya runs on Gemini Live — one model that hears, thinks and speaks. Or build your own
+    stack in Settings, piece by piece: any speech-to-text, any LLM, any voice.
+  </p>
+
+  <div class="stack" style="margin-bottom:5mm;">
+    <div class="col">
+      <h3>Ears</h3>
+      <ul>
+        <li><b>Hunter STT</b> — Maya's own speech model, on your CPU</li>
+        <li><b>Whisper</b> — offline, on your PC</li>
+        <li><b>Deepgram</b> — cloud, with your key</li>
+        <li>Whisper &amp; Deepgram learn your contacts' names</li>
+      </ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col" style="border-color:#BCD5F0; background:linear-gradient(180deg,#F5F9FE,#fff);">
+      <h3>Brain</h3>
+      <ul>
+        <li><b>Gemini Live</b> 3.8 · 3.1 · 2.5</li>
+        <li><b>Maya Agentic plan</b> — no key to manage</li>
+        <li><b>DeepSeek · Claude · OpenAI</b></li>
+        <li><b>Ollama · LM Studio · llama.cpp</b> on your PC</li>
+      </ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <h3>Voice</h3>
+      <ul>
+        <li><b>Maya TTS</b> — her own Hindi voice</li>
+        <li><b>Gemini voice</b> — 30 voices</li>
+        <li><b>Built-in offline voice</b></li>
+        <li>Venom's deep growl, processed live</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cards c2" style="margin-bottom:4.5mm;">
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c3 3.5 4.5 7.5 4.5 12S19 24.5 16 28c-3-3.5-4.5-7.5-4.5-12S13 7.5 16 4z"/></svg></div>
+        <div class="ttl">Speaks your language</div><div class="cnt">9</div>
+      </div>
+      <p>Hinglish by default, the way people actually talk. Ask and she switches to
+         <strong class="hl">Hindi, English, Marathi, Gujarati, Bengali, Tamil, Telugu or Nepali</strong> —
+         and back again.</p>
+      <div class="says"><div class="say">"Ab se Tamil me baat karo."</div></div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="5"/><circle cx="22" cy="14" r="4" opacity=".65"/>
+          <path d="M3 27a8 8 0 0 1 16 0"/><path d="M20 27a6 6 0 0 1 9-5" opacity=".65"/></svg></div>
+        <div class="ttl">Personas — or write your own</div>
+      </div>
+      <p><strong class="hl">Maya</strong>, warm and familiar. <strong class="hl">Friday</strong>, crisp and
+         professional. <strong class="hl">Venom</strong>, a deep-voiced symbiote rude to everyone but you.
+         Or describe your own character. Each persona keeps its own voice from 30; an optional
+         companion mode makes Maya more personal.</p>
+      <div class="says"><div class="say">"Friday ban jao."</div></div>
+    </div>
+  </div>
+
+  <div class="cards c3">
+    <div class="card tight">
+      <div class="top"><div class="ttl">Agentic plan</div></div>
+      <p>A DeepSeek brain served by Maya's own relay, with fair daily and weekly limits — no API key,
+         no billing page.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Sleeps to save</div></div>
+      <p>"So jao" — or 30 quiet minutes — and the live session closes, costing nothing until
+         "Hey Maya", heard offline on your PC.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Says what's wrong</div></div>
+      <p>No microphone, no internet, a spent key — Maya shows exactly why she can't talk, and typing
+         still works.</p>
+    </div>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">14</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 15. MEMORY & TRUST ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">14 — Memory &amp; trust</div></div>
+  <div class="eyebrow">Memory · Safety</div>
+  <h2 style="margin-top:2mm;">She remembers. You stay in charge.</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    Maya's memory lives in files on your own disk, in layers — what's true about you, what was said,
+    and what was done. You can read it, export it, or wipe it with a sentence.
+  </p>
+
+  <div class="rows" style="margin-bottom:6mm;">
+    <div class="row"><div class="num">01</div><div>
+      <h3>Facts about you</h3>
+      <p>Up to 5,000 facts, the most useful ones in every conversation and the rest a recall away. Recall
+         goes by meaning, not just by matching keywords.</p>
+    </div></div>
+    <div class="row"><div class="num">02</div><div>
+      <h3>The conversation book</h3>
+      <p>Every session kept word for word, forever, in chapters. Ask what you decided last week; explore
+         it all as a map of topics, or as a network of how your ideas connect.</p>
+      <p style="font-style:italic; color:var(--ink); margin-top:1.2mm;">"Pichhle hafte humne website ke baare me kya decide kiya tha?"</p>
+    </div></div>
+    <div class="row"><div class="num">03</div><div>
+      <h3>What she did</h3>
+      <p>A diary of every action, which ones worked, and the patterns in your day. She speaks up on her
+         own only rarely — and never in your quiet hours.</p>
+    </div></div>
+    <div class="row"><div class="num">04</div><div>
+      <h3>Everything she made</h3>
+      <p>Documents, images, projects — a ledger of creations you can search and open by voice.</p>
+      <p style="font-style:italic; color:var(--ink); margin-top:1.2mm;">"Kal jo PDF banaya tha wo kholo."</p>
+    </div></div>
+  </div>
+
+  <div class="cards c3">
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 13H5V9"/><path d="M5.6 13A11 11 0 1 1 7 22"/></svg></div>
+        <div class="ttl">Undo</div>
+      </div>
+      <p>A destructive step from the last ten minutes can be reversed with one sentence — every delegated
+         action is logged, and destructive ones with their way back.</p>
+    </div>
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="14" width="20" height="14" rx="2"/><path d="M11 14V9a5 5 0 0 1 10 0v5"/></svg></div>
+        <div class="ttl">A hard floor</div>
+      </div>
+      <p>Formatting a drive, partitioning, boot settings, deleting Windows or a whole user folder —
+         refused, always, whoever asks.</p>
+    </div>
+    <div class="card">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 3l11 5v8c0 7-4.7 11.6-11 13-6.3-1.4-11-6-11-13V8z"/><path d="M11 16l3.5 3.5L21 13"/></svg></div>
+        <div class="ttl">Voice guardian</div><div class="cnt">9</div>
+      </div>
+      <p>Optional: Maya learns your voiceprint. Guests get a restricted toolset, and when armed she
+         tells you who spoke while you were away.</p>
+    </div>
+  </div>
+
+  <div class="cards c3" style="margin-top:4.5mm;">
+    <div class="card tight">
+      <div class="top"><div class="ttl">Off-limits, on request</div></div>
+      <p>"Is baare me baat mat karna" — and she never brings it up again, until you do.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">Export or wipe</div></div>
+      <p>Your whole memory as a file you keep, or gone for good — one sentence either way.</p>
+    </div>
+    <div class="card tight">
+      <div class="top"><div class="ttl">A log of every action</div></div>
+      <p>Each step an agent takes is written down, so "what did you do?" always has an answer.</p>
+    </div>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">15</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 16. ACCESSIBILITY ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">15 — Accessibility</div></div>
+  <div class="eyebrow">Hands-free computing</div>
+  <h2 style="margin-top:2mm; max-width:150mm;">For anyone who can't use a mouse</h2>
+  <p class="lead" style="margin-bottom:6mm;">
+    The category Maya is proudest of — now <strong class="hl">thirty-five tools</strong>. Complete voice
+    control over the web and the Windows desktop: click any button, fill any form, switch any tab, read
+    any screen — with no mouse and no keyboard, ever.
+  </p>
+
+  <div class="split" style="gap:7mm; margin-bottom:6mm;">
+    <div class="card" style="height:100%">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="6" width="26" height="20" rx="2"/><path d="M3 11h26"/><circle cx="7" cy="8.5" r=".9" fill="#0A5FBE"/></svg></div>
+        <div class="ttl">On the web</div><div class="cnt">23 tools</div>
+      </div>
+      <p>In Chrome, Edge or Firefox, with your logins. Maya reads the page structure, then clicks,
+         types, picks from dropdowns, uploads files, answers pop-ups, scrolls and fills whole forms on
+         command — plus full <strong class="hl">tab management</strong>. Deterministic and instant: no
+         guessing from screenshots.</p>
+      <div class="says">
+        <div class="say">"Click the blue Sign In button."</div>
+        <div class="say">"Fill the form: name Hunter, email mine, message hello."</div>
+        <div class="say">"Kaun kaun se tab khule hain? Gmail pe jao."</div>
+      </div>
+    </div>
+
+    <div class="card" style="height:100%">
+      <div class="top">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#0A5FBE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="26" height="24" rx="2"/><path d="M9 10h6M9 15h14M9 20h10"/></svg></div>
+        <div class="ttl">On the desktop</div><div class="cnt">12 tools</div>
+      </div>
+      <p>Maya reads any Windows app's controls and speaks them as a <strong class="hl">numbered
+         list</strong> — "one, Save. two, Cancel." You say the number. If an app hides its controls she
+         reads the screen's text and clicks anyway. Move, click, drag, pick a file in a dialog, arrange
+         windows side by side — desktop icons included.</p>
+      <div class="says">
+        <div class="say">"Read the screen."</div>
+        <div class="say">"Click number four."</div>
+        <div class="say">"Drag that file onto the Recycle Bin."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-bottom:6mm;">
+    <p><strong class="hl">Single action, or whole mission.</strong> Say "click Submit" and Maya does exactly
+       that, once. Say "go book my train ticket" and an agent takes over — observing, deciding and acting
+       step after step until the task is finished or it needs you.</p>
+  </div>
+
+  <div class="cards c2">
+    <div class="card">
+      <div class="top"><div class="ttl">Even her own window</div></div>
+      <p>The HUD obeys your voice too — hide it, minimise it, open any screen, or send it to any corner
+         when it's in the way.</p>
+      <div class="says">
+        <div class="say">"Maya, move yourself to the bottom-left."</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="top"><div class="ttl">Type when you can't talk</div></div>
+      <p>In a library, on a call, or without a mic: type to Maya and she does the same work, and a
+         typed line wakes her even when she's asleep.</p>
+      <div class="says">
+        <div class="say">"Hey Maya — wake up."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">16</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 17. A DAY ══════════════════════════ -->
+<section class="page">
+  <div class="hdr"><div class="who">MAYA<span>.</span></div><div class="sec">16 — A day with Maya</div></div>
+  <div class="eyebrow">In practice</div>
+  <h2 style="margin-top:2mm;">Twelve hours, no keyboard</h2>
+  <p class="lead" style="margin-bottom:7mm;">
+    What 314 tools and an office full of agents actually feel like, from the moment you sit down.
+  </p>
+
+  <div class="split" style="gap:10mm;">
+    <div class="tl">
+      <div class="tl-i"><div class="t">08:40</div>
+        <p class="q">"Good morning. Briefing do."</p>
+        <p>Where you left off, overnight channel growth, today's headlines.</p></div>
+      <div class="tl-i"><div class="t">09:05</div>
+        <p class="q">"Coding mode on."</p>
+        <p>VS Code left, Chrome right, the focus playlist on — every window in its place.</p></div>
+      <div class="tl-i"><div class="t">10:20</div>
+        <p class="q">"Build the auth service. Main dekh raha hu."</p>
+        <p>The coding agent takes the brief. Twenty minutes later Maya says the tests pass.</p></div>
+      <div class="tl-i"><div class="t">12:00</div>
+        <p class="q">"Port 3000 share karo, client ko link bhejna hai."</p>
+        <p>A public link, live in seconds — it shuts itself off after an hour.</p></div>
+      <div class="tl-i"><div class="t">13:15</div>
+        <p class="q">"Kal 4 baje Priya ke saath meeting set karo."</p>
+        <p>Meet link made, sent on WhatsApp, reminder set.</p></div>
+    </div>
+
+    <div class="tl">
+      <div class="tl-i"><div class="t">15:00</div>
+        <p class="q">"Research all three competitors. One report each."</p>
+        <p>Three workers sit down in the office. Maya reads each report out as it lands.</p></div>
+      <div class="tl-i"><div class="t">16:30</div>
+        <p class="q">"Reliance ka chart samjhao."</p>
+        <p>The chart draws itself as she speaks — you record it as a reel.</p></div>
+      <div class="tl-i"><div class="t">18:00</div>
+        <p class="q">"Upload it — title it Episode 12. Thumbnail bhi bana do."</p>
+        <p>Video uploaded with description and tags; the thumbnail art is in your folder.</p></div>
+      <div class="tl-i"><div class="t">20:45</div>
+        <p class="q">"Phone se poocho delivery aayi kya."</p>
+        <p>The paired Android answers through your desktop speakers.</p></div>
+      <div class="tl-i"><div class="t">23:10</div>
+        <p class="q">"Monday 9 baje invoice yaad dilana. So jao."</p>
+        <p>Reminder set. Maya sleeps, costing nothing until "Hey Maya".</p></div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:4mm;">
+    <p>Not one of those lines needed a mouse, a menu, or knowing which app does what.
+       <strong class="hl">That's the entire point.</strong></p>
+  </div>
+
+  <div class="foot"><div>Maya 8.1 — Capability Brochure</div><div class="pg">17</div></div>
+</section>
+
+
+<!-- ══════════════════════════ 18. BACK ══════════════════════════ -->
+<section class="page dark" style="justify-content:space-between;">
+  <div class="glow" style="top:auto; bottom:-60mm; left:-40mm; right:auto; opacity:.7;"></div>
+
+  <div style="position:relative;">
+    <div class="hdr" style="border-bottom-color:rgba(255,255,255,.12)">
+      <div class="who" style="color:#fff">MAYA<span style="color:var(--brand-lite)">.</span></div>
+      <div class="sec" style="color:#81888E">17 — Get started</div>
+    </div>
+
+    <div class="eyebrow">Specifications</div>
+    <h2 style="margin-top:2mm; font-size:23pt; max-width:140mm;">Runs on the PC you already own.</h2>
+    <p class="lead" style="color:#BAC0C6; margin-bottom:5mm; max-width:150mm;">
+      One installer and your own free Gemini key — kept encrypted on our server, never in plain text on
+      your disk. Memory, documents and voiceprints stay in files on your own PC.
+    </p>
+
+    <div class="split" style="gap:10mm; margin-bottom:5mm;">
+      <table class="kv">
+        <tr><td>Platform</td><td>Windows 10 / 11</td></tr>
+        <tr><td>Version</td><td>Maya 8.1.9</td></tr>
+        <tr><td>Interface</td><td>MAYA OS · classic HUD · mini orb</td></tr>
+        <tr><td>Wake word</td><td>"Hey Maya" (offline)</td></tr>
+        <tr><td>Updates</td><td>One-click, in-app, resumable</td></tr>
+        <tr><td>Tools</td><td>314 built-in + any MCP server</td></tr>
+        <tr><td>Languages</td><td>Hinglish + 8 more</td></tr>
+      </table>
+      <table class="kv">
+        <tr><td>Voice engine</td><td>Gemini Live, or your own stack</td></tr>
+        <tr><td>AI models</td><td>Gemini, Claude, DeepSeek, OpenAI, local</td></tr>
+        <tr><td>Coding engine</td><td>Claude Code or HunterCode</td></tr>
+        <tr><td>Browsers</td><td>Chrome · Edge · Firefox</td></tr>
+        <tr><td>Plans</td><td>Easy (~100 tools) · Pro (all) · Agentic</td></tr>
+        <tr><td>Companions</td><td>Android app · Telegram bot</td></tr>
+        <tr><td>Agents</td><td>Up to 6 at once, crash-resume</td></tr>
+      </table>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:3mm;">System requirements</div>
+    <div class="split" style="gap:6mm;">
+      <div style="border:1px solid rgba(255,255,255,.14); border-radius:3mm; padding:3.6mm 5mm;">
+        <h3 style="font-size:10.2pt; margin-bottom:1.2mm; color:#BAC0C6; letter-spacing:.04em;">MINIMUM</h3>
+        <table class="kv reqs">
+          <tr><td>OS</td><td>Windows 10 64-bit (21H2+)</td></tr>
+          <tr><td>CPU</td><td>4-core, 2.5 GHz</td></tr>
+          <tr><td>RAM</td><td>8 GB (low-end PC mode helps)</td></tr>
+          <tr><td>Disk</td><td>6 GB free</td></tr>
+          <tr><td>Audio</td><td>Any mic + speakers</td></tr>
+          <tr><td>Network</td><td>Stable broadband</td></tr>
+        </table>
+      </div>
+      <div style="border:1px solid rgba(23,149,253,.45); border-radius:3mm; padding:3.6mm 5mm;
+                  background:rgba(23,149,253,.05);">
+        <h3 style="font-size:10.2pt; margin-bottom:1.2mm; color:#8AB9FF; letter-spacing:.04em;">RECOMMENDED</h3>
+        <table class="kv reqs">
+          <tr><td>OS</td><td>Windows 11 64-bit</td></tr>
+          <tr><td>CPU</td><td>6-core, 3.5 GHz+</td></tr>
+          <tr><td>RAM</td><td>16 GB</td></tr>
+          <tr><td>Disk</td><td>12 GB free on SSD</td></tr>
+          <tr><td>Audio</td><td>Headset mic</td></tr>
+          <tr><td>GPU</td><td>Any dedicated GPU</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative; padding-top:4mm;">
+    <div class="callout" style="margin-bottom:6mm;">
+      <p style="color:#CBD0D6; font-size:10.6pt; line-height:1.55;">
+        <strong style="color:#fff">Every assistant can talk.</strong> The question worth asking is what
+        happens after it finishes talking. With Maya, something on your computer has changed.
+      </p>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div style="font-size:36pt; font-weight:800; letter-spacing:-.04em; color:#fff; line-height:1;">
+          MAY<span style="color:var(--brand-lite)">A</span>
+        </div>
+        <div style="font-size:9.4pt; color:#81888E; margin-top:3mm; letter-spacing:.05em;">
+          Voice-first desktop AI · Built by
+          <span style="color:#fff; font-weight:700; letter-spacing:.09em;">THE HUNTER <span style="color:var(--brand-lite)">AI</span></span>
+        </div>
+      </div>
+      <div style="text-align:right; font-size:8.6pt; color:#81888E; line-height:1.9;">
+        <span style="color:#fff; font-weight:600;">getmaya.online</span><br>
+        Watch the install &amp; setup video: <span style="color:#8AB9FF;">youtu.be/pyC0u3AsOFY</span><br>
+        <span style="color:var(--brand-lite); font-weight:600;">Version 8.1 — 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess with Maya</title>
+<link rel="preload" href="/studio/static/chess/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/studio/static/chess/fonts/Nunito.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/studio/static/chess/chess.css">
+<!-- MAYA_STUDIO_CONFIG -->
+</head>
+<body data-conn="off" data-screen="wait">
+<div id="app">
+  <header class="gz-head">
+    <button type="button" class="gz-btn icon" id="btnBack" data-act="back" aria-label="Wapas"></button>
+    <div class="title" id="title">Chess with Maya<small id="subtitle"></small></div>
+    <button type="button" class="gz-btn icon" id="btnMute" data-act="mute" aria-label="Awaaz"></button>
+  </header>
+  <main class="gz-main" id="main">
+    <section class="stage" id="stage" hidden>
+      <div class="stage-top" id="stageTop"></div>
+      <div class="board-slot" id="boardSlot">
+        <div id="board"></div>
+        <div class="endcard" id="endcard" aria-live="polite"></div>
+      </div>
+      <div class="stage-bot" id="stageBot"></div>
+    </section>
+    <aside class="side" id="side" hidden></aside>
+    <div class="center-card" id="center"><div class="panel"><div class="spinner"></div><div class="h2">Board jod rahi hoon</div><div class="line">Maya se connection ban raha hai</div></div></div>
+  </main>
+  <div class="conn" id="conn">Maya se jud rahi hoon...</div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/studio/static/chess/chess-art.js"></script>
+<script src="/studio/static/chess/chess-board.js"></script>
+<script src="/studio/static/chess/chess.js"></script>
+</body>
+</html>

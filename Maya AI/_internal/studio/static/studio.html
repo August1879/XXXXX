@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+  Market Studio - the ONE page shell for every view (chart / news / lesson / compare /
+  paper / journal / board, and the STAGE shows: steps / timeline / table / mindmap /
+  graph / code / weather / quiz / notepad / dashboard / annotate / card -
+  docs/reel_tools_plan.md). The wire contract is studio/protocol.py; studio.js answers
+  every command listed there with an ACK and hands the stage_* / quiz_* / note_* names
+  to stage.js (window.MayaStage). With MAYA_STUDIO.print === true (the card's PNG route,
+  ?print=1&topic=<json>) stage.js hides the strip, the caption and the footer and renders
+  ONLY the card at 1080x1350 (body.print), fetched from /studio/file/<topic>.
+
+  Shared by every view: the top strip (symbol pills on the market views, the show's
+  title/subtitle on a stage view - body[data-stage="on"]), the caption strip (`say`)
+  under the stage, and the footer.
+
+  The Python server injects, at the MAYA_STUDIO_CONFIG marker below (before studio.js):
+    <script>window.MAYA_STUDIO = {"ws": "ws://127.0.0.1:7091/ws", "tab": "...", "token": "...",
+                                  "view": "chart", "symbol": "RELIANCE.NS",
+                                  "name": "Reliance Industries", "tf": "1d", "reel": false};</script>
+  studio.js sets document.title to "<name> - Maya Studio" from that config, so the server
+  does not have to template the title (it may still replace it; both agree).
+
+  Every asset is local (/studio/static/...); never a CDN. The footer carries the
+  disclaimer (plan section 1.4) and the TradingView attribution the Lightweight Charts
+  licence requires (studio/static/vendor/LICENSE-lightweight-charts.txt).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Maya Studio</title>
+  <link rel="stylesheet" href="/studio/static/studio.css">
+</head>
+<body class="studio" data-view="chart" data-conn="off">
+
+  <!-- top strip: what is shown, how fresh it is, and the timeframe/indicator controls -->
+  <header class="s-top" id="top">
+    <div class="s-sym" id="symPill" title="">
+      <span class="s-sym-name" id="symName">&nbsp;</span>
+      <span class="s-sym-code" id="symCode"></span>
+      <span class="s-sym-venue" id="symVenue"></span>
+    </div>
+    <div class="s-stage-head" id="stageHead">
+      <span class="st-title" id="stageTitle"></span>
+      <span class="st-sub" id="stageSub"></span>
+    </div>
+    <div class="s-price" id="pricePill" data-dir="flat">
+      <span class="s-price-last" id="priceLast">&mdash;</span>
+      <span class="s-price-chg" id="priceChg"></span>
+    </div>
+    <div class="s-tfs" id="tfs" role="tablist" aria-label="Timeframe">
+      <button class="s-tf" data-tf="1m" type="button">1m</button>
+      <button class="s-tf" data-tf="5m" type="button">5m</button>
+      <button class="s-tf" data-tf="15m" type="button">15m</button>
+      <button class="s-tf" data-tf="1h" type="button">1h</button>
+      <button class="s-tf" data-tf="1d" type="button">1D</button>
+      <button class="s-tf" data-tf="1w" type="button">1W</button>
+    </div>
+    <div class="s-chips" id="chips" aria-label="Indicators"></div>
+    <div class="s-right">
+      <span class="s-mode" id="modePill" hidden>MARKET MODE</span>
+      <span class="s-status" id="statusPill" title=""><span id="statusText">&mdash;</span></span>
+      <span class="s-conn" id="conn" title="Maya se connection"></span>
+    </div>
+  </header>
+
+  <main class="s-stage" id="stage">
+
+    <section class="s-view is-on" data-view="chart">
+      <div class="s-chart-host" id="chartHost">
+        <div class="s-chart" id="chartMain"></div>
+        <canvas class="s-overlay" id="overlay" aria-hidden="true"></canvas>
+        <div class="s-ohlc" id="ohlc"></div>
+        <div class="s-stale" id="staleTag" hidden>purana data</div>
+      </div>
+    </section>
+
+    <section class="s-view" data-view="news">
+      <div class="s-view-head"><h2>News</h2><span class="s-view-sub" id="newsSub"></span></div>
+      <div class="s-cards" id="newsList"><div class="s-empty">Abhi koi news nahi aayi.</div></div>
+    </section>
+
+    <section class="s-view" data-view="lesson">
+      <div class="s-view-head"><h2 id="lessonTopic">Lesson</h2><span class="s-view-sub">Maya samjha rahi hai</span></div>
+      <div class="s-cards" id="lessonCards"><div class="s-empty">Abhi koi lesson nahi.</div></div>
+    </section>
+
+    <section class="s-view" data-view="compare">
+      <div class="s-view-head"><h2>Compare</h2><span class="s-view-sub" id="compareSub"></span></div>
+      <div class="s-compare" id="compareGrid">
+        <div class="s-pane">
+          <div class="s-pane-head" id="cmpAHead">A</div>
+          <div class="s-chart s-chart-cmp" id="cmpA"></div>
+        </div>
+        <div class="s-pane">
+          <div class="s-pane-head" id="cmpBHead">B</div>
+          <div class="s-chart s-chart-cmp" id="cmpB"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-view" data-view="paper">
+      <div class="s-view-head"><h2>Paper trading</h2><span class="s-view-sub">practice ledger &mdash; koi asli order nahi</span></div>
+      <div class="s-stats" id="paperStats"></div>
+      <div class="s-pane">
+        <div class="s-pane-head">Positions</div>
+        <table class="s-table" id="paperPositions">
+          <thead><tr><th>Symbol</th><th>Qty</th><th>Avg</th><th>Last</th><th>P&amp;L</th></tr></thead>
+          <tbody><tr><td colspan="5" class="s-empty">Koi position nahi.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="s-pane">
+        <div class="s-pane-head">Trades</div>
+        <div class="s-list" id="paperTrades"><div class="s-empty">Koi trade nahi.</div></div>
+      </div>
+    </section>
+
+    <section class="s-view" data-view="journal">
+      <div class="s-view-head"><h2>Journal</h2><span class="s-view-sub">kya kiya, aur Maya ne kya dekha</span></div>
+      <div class="s-stats" id="journalStats"></div>
+      <div class="s-review" id="journalReview" hidden></div>
+      <div class="s-list" id="journalEntries"><div class="s-empty">Journal khali hai.</div></div>
+    </section>
+
+    <section class="s-view" data-view="board">
+      <div class="s-view-head"><h2 id="boardTitle">Whiteboard</h2><span class="s-view-sub">Maya ka board &mdash; HUD wala yahin dikhta hai</span></div>
+      <div class="s-pane s-board" id="boardPane">
+        <div class="s-board-card" id="boardEmpty">
+          <div class="s-board-icon" aria-hidden="true"></div>
+          <div class="s-board-title">Board abhi khaali hai</div>
+          <div class="s-board-sub">"heart ke baare me samjhao" bolo &mdash; Maya yahin draw karegi.</div>
+        </div>
+        <div class="s-bd" id="boardEls"></div>
+      </div>
+    </section>
+
+    <!-- stage shows (stage.js): set in one go, hidden; revealed item by item as she speaks -->
+    <section class="s-view st-view" data-view="steps">
+      <div class="st-progress" id="stStepsBar" aria-hidden="true"><div class="st-progress-fill" id="stStepsFill"></div></div>
+      <div class="st-scroll st-steps" id="stSteps"><div class="s-empty">Maya abhi kuch dikhayegi...</div></div>
+    </section>
+
+    <section class="s-view st-view" data-view="timeline">
+      <div class="st-scroll st-tl-host" id="stTimeline"><div class="s-empty">Maya abhi kuch dikhayegi...</div></div>
+    </section>
+
+    <section class="s-view st-view" data-view="table">
+      <div class="s-pane st-scroll st-table-host" id="stTableHost"><div class="s-empty">Maya abhi kuch dikhayegi...</div></div>
+    </section>
+
+    <section class="s-view st-view" data-view="mindmap">
+      <div class="s-pane st-canvas-host" id="stMindHost">
+        <canvas class="st-canvas" id="stMind" aria-label="mind map"></canvas>
+        <div class="st-tip" id="stMindTip" hidden></div>
+      </div>
+    </section>
+
+    <section class="s-view st-view" data-view="graph">
+      <div class="s-pane st-canvas-host" id="stGraphHost"><canvas class="st-canvas" id="stGraph" aria-label="graph"></canvas></div>
+    </section>
+
+    <section class="s-view st-view" data-view="code">
+      <div class="s-pane st-code-host">
+        <div class="s-pane-head st-code-head"><span>Code</span><span class="st-code-lang" id="stCodeLang"></span></div>
+        <div class="st-scroll st-code-scroll"><pre class="st-code" id="stCode"></pre></div>
+      </div>
+    </section>
+
+    <section class="s-view st-view" data-view="weather">
+      <div class="st-scroll st-weather" id="stWeather"><div class="s-empty">Maya abhi kuch dikhayegi...</div></div>
+    </section>
+
+    <section class="s-view st-view" data-view="dashboard">
+      <div class="st-scroll st-dash" id="stDash"><div class="s-empty">Maya abhi kuch dikhayegi...</div></div>
+    </section>
+
+    <!-- annotate: the picture scaled to fit; the canvas and the label layer sit EXACTLY over it (stage.js layoutAnno) -->
+    <section class="s-view st-view" data-view="annotate">
+      <div class="st-anno-host" id="stAnnoHost">
+        <img class="st-anno-img" id="stAnnoImg" alt="" draggable="false">
+        <canvas class="st-anno-canvas" id="stAnno" aria-hidden="true"></canvas>
+        <div class="st-anno-labels" id="stAnnoLabels" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="s-view st-view" data-view="card">
+      <div class="st-card-host" id="stCardHost"><div class="s-empty">Maya abhi kuch dikhayegi...</div></div>
+    </section>
+
+    <section class="s-view st-view" data-view="quiz">
+      <div class="st-scroll st-quiz" id="stQuiz"><div class="s-empty">Quiz shuru hone wala hai...</div></div>
+    </section>
+
+    <section class="s-view st-view" data-view="notepad">
+      <div class="st-note-host" id="stNoteHost">
+        <div class="st-paper-scroll" id="stPaperScroll">
+          <div class="st-paper" id="stPaper"><span class="st-caret" id="stCaret" aria-hidden="true"></span></div>
+        </div>
+        <canvas class="st-smoke" id="stSmoke" aria-hidden="true"></canvas>
+      </div>
+      <div class="st-note-status" id="stNoteStatus" aria-live="polite"></div>
+    </section>
+
+    <!-- what Maya is saying, under whichever view is on -->
+    <div class="s-caption" id="caption" aria-live="polite"><span class="s-caption-text" id="captionText"></span></div>
+
+  </main>
+
+  <footer class="s-foot" id="foot">
+    <span class="s-foot-disc">Educational purpose only. Not investment advice.</span>
+    <span class="s-foot-sep" aria-hidden="true">&middot;</span>
+    <a class="s-foot-tv" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Charts by TradingView</a>
+  </footer>
+
+  <script src="/studio/static/vendor/lightweight-charts.standalone.production.js"></script>
+  <script src="/studio/static/draw-engine.js"></script>
+  <script src="/studio/static/stage.js"></script>
+  <!-- MAYA_STUDIO_CONFIG -->
+  <script src="/studio/static/studio.js"></script>
+</body>
+</html>

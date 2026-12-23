@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  Code Map - "is project ka code map dikhao" (tool/codebase_tool.py codebase_map).
+  One dot per file of the project, a strand per import, coloured by folder, floating in
+  3D: drag to turn it, wheel to fly in, hover a file for its imports, click it to pin
+  its neighbourhood and list who it imports and who imports it. Notes:
+  docs/codebase_tool.md.
+
+  Served by studio/server.py at /studio/codemap?tab=&token=&data= (token-gated like
+  every Studio page). The server injects, at the MAYA_CODEMAP_CONFIG marker below:
+    <script>window.MAYA_CODEMAP = {"ws": "ws://127.0.0.1:7091/ws", "tab": "...",
+                                   "token": "...", "data": "codemap-<id>.json"};</script>
+  code-map.js fetches the graph from /studio/file/<data>?token=<token>, says hello on
+  the Studio socket (so Maya knows the window opened), and draws on one 2D canvas
+  with its own projection - no three.js, no WebGL, no CDN: every asset is local.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Code Map - Maya</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio/static/code-map.css">
+  <!-- MAYA_CODEMAP_CONFIG -->
+</head>
+<body class="cm" data-state="loading">
+  <canvas class="cm-stars" id="cmStars" aria-hidden="true"></canvas>
+  <canvas class="cm-canvas" id="cmCanvas" aria-label="Code map: files and their imports"></canvas>
+
+  <header class="cm-head">
+    <div class="cm-kicker">CODE MAP</div>
+    <h1 class="cm-title" id="cmTitle">&nbsp;</h1>
+    <div class="cm-stats" id="cmStats"></div>
+    <div class="cm-langs" id="cmLangs"></div>
+  </header>
+
+  <div class="cm-search cm-pane">
+    <svg class="cm-search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+    <input id="cmSearch" type="search" placeholder="file dhoondo" autocomplete="off" spellcheck="false" aria-label="File dhoondo">
+    <span class="cm-search-count" id="cmSearchCount"></span>
+    <kbd class="cm-kbd">/</kbd>
+  </div>
+
+  <aside class="cm-legend cm-pane" id="cmLegend" aria-label="Folders"></aside>
+
+  <aside class="cm-panel cm-pane" id="cmPanel" hidden aria-live="polite">
+    <button class="cm-close" id="cmPanelClose" type="button" aria-label="Band karo">&times;</button>
+    <div class="cm-p-kicker">FILE</div>
+    <div class="cm-p-path" id="cmPanelPath"></div>
+    <div class="cm-p-meta" id="cmPanelMeta"></div>
+    <div class="cm-p-sec"><span>IMPORTS</span><b id="cmOutCount">0</b></div>
+    <ul class="cm-p-list" id="cmOutList"></ul>
+    <div class="cm-p-sec"><span>IMPORTED BY</span><b id="cmInCount">0</b></div>
+    <ul class="cm-p-list" id="cmInList"></ul>
+  </aside>
+
+  <div class="cm-tip" id="cmTip" hidden></div>
+
+  <footer class="cm-hint" id="cmHint">
+    <span><b>drag</b> ghumao</span><span><b>wheel</b> zoom</span><span><b>click</b> file</span>
+    <span><b>Space</b> auto-rotate</span><span><b>Esc</b> reset</span>
+  </footer>
+
+  <div class="cm-msg" id="cmMsg">Map load ho raha hai&hellip;</div>
+
+  <script src="/studio/static/code-map.js"></script>
+</body>
+</html>

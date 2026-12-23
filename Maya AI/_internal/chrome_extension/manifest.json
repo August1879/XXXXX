@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Maya Browser Bridge",
+  "version": "1.2.0",
+  "description": "Maya AI ko aapke apne Chrome ya Edge me dekhne aur control karne deta hai — aapki hi profile, aapke hi logins. Koi profile copy nahi.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtOg8RobTbBMNPg8F46p5THKj1SPUqS6dezTcOw/mpD2gyy1d5tIxJ3f585HR99/UFaZ77UaWdt0o1A+ytCIyd/RiqNNR8qseCPHFlfPnM0l/+MuVHwUrW0EtorDKv850eaL7zwSOMVz5+oghd505Z83ADntY0zNJ58RzJmLNLrqVY6reWUjZUOI70lpqH0nCCTPiVgZ/p5jvN3tZHzPi+N9fEL8DIDLRKXkiTggY9VXtyVG046b/KoELusbL1YsE4JqDWnK1ZldL0Gk9oeEAOXkbol2DgDZLJbkYJkNdrj/qCgVejwiO91ZIac58cFGLpR/vELOatko2KYXuK8QWFQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "scripting",
+    "storage",
+    "alarms",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["glow.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["glow.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Maya Browser Bridge",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}

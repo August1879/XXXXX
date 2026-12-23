@@ -1,0 +1,27 @@
+Hand models for Maya's hand gestures (server/hand_gestures.py)
+================================================================
+
+Two ONNX models from the OpenCV model zoo, used unchanged:
+
+  palm_detection_mediapipe_2023feb.onnx
+    from   https://github.com/opencv/opencv_zoo/tree/main/models/palm_detection_mediapipe
+    bytes  3905734
+    sha256 78ff51c38496b7fc8b8ebdb6cc8c1abb02fa6c38427c6848254cdaba57fcce7c
+
+  handpose_estimation_mediapipe_2023feb.onnx
+    from   https://github.com/opencv/opencv_zoo/tree/main/models/handpose_estimation_mediapipe
+    bytes  4099621
+    sha256 db0898ae717b76b075d9bf563af315b29562e11f8df5027a1ef07b02bef6d81c
+
+Fetched 2026-12-10. Both are converted from Google's MediaPipe Hands TFLite models
+(palm detector + hand landmark model) by the OpenCV zoo, and both folders carry the
+Apache License 2.0, whose full text is LICENSE-apache-2.0.txt beside this file.
+
+The pre- and post-processing in server/hand_gestures.py (letterbox, the 2016 SSD anchors,
+the rotated crop around the palm and its inverse) follows the zoo's Apache-2.0 demo code
+(mp_palmdet.py, mp_handpose.py); the anchors are generated in code and were checked equal
+to the zoo's table. The gesture rules are Maya's own.
+
+server/hand_gestures.py checks both files against the sha256 above before it loads them;
+build.py ships this folder to _internal/assets/hands and scripts/preflight_build.py asserts
+both files, their hashes and the build line.

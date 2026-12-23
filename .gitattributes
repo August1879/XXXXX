@@ -1,0 +1,2 @@
+Maya[[:space:]]AI/_internal/hud_electron/node_modules/electron/dist/electron.exe filter=lfs diff=lfs merge=lfs -text
+Maya[[:space:]]AI/_internal/claude_agent_sdk/_bundled/claude.exe filter=lfs diff=lfs merge=lfs -text
